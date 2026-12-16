@@ -578,7 +578,7 @@ half:'<path d="M20 4A16 16 0 0 0 20 36Z" '+f+' '+st+'/><path d="M20 4V36" fill="
 square:'<rect x="6" y="6" width="28" height="28" rx="3" '+f+' '+st+'/>',
 tri:'<polygon points="20,5 36,34 4,34" '+f+' '+st+'/>',
 trid:'<polygon points="4,6 36,6 20,35" '+f+' '+st+'/>',
-smile:'<circle cx="20" cy="20" r="15" '+f+' '+st+'/><circle cx="14.5" cy="16" r="2" fill="#203849"/><circle cx="25.5" cy="16" r="2" fill="#203849"/><path d="M12 24Q20 32 28 24" fill="none" stroke="#203849" stroke-width="2.4" stroke-linecap="round"/>'
+heart:'<path d="M20 35 6 21Q-1 11 8 6Q15 2 20 11Q25 2 32 6Q41 11 34 21Z" '+f+' '+st+'/>'
 };
 return '<svg viewBox="0 0 40 40" width="'+size+'" height="'+size+'" aria-hidden="true" focusable="false">'+(b[k]||b.circle)+'</svg>'}
 
@@ -597,8 +597,8 @@ $('#gA').innerHTML=girl();$('#gB').innerHTML=squirrel();
 const Q=[];
 /* ۱ */
 Q.push({say:'تعداد هر شکل را پیدا کن و خانه‌های هم‌شمار را پر کن.',init:()=>({rows:[0,1,2,3,4].map(()=>Array(6).fill(0)),seen:[]}),
-render(b,s){const kinds=['smile','half','moon','star','circle'],fl={circle:'#7cc4ff',smile:'#ffd23f',star:'#ff8fc3',moon:'#c9b6ff',half:'#5fd6c4'};
-const pos=[['circle',20,25],['smile',75,25],['star',155,28],['moon',250,28],['moon',140,70],['star',75,80],['smile',195,90],['half',75,130],['star',140,130],['star',235,130],['smile',20,175],['moon',95,180],['moon',195,175],['circle',265,180]];
+render(b,s){const kinds=['heart','square','moon','star','circle'],fl={circle:'#78c96b',heart:'#ff5a6e',star:'#ffd23f',moon:'#ff8fc3',square:'#4aa8ff'};
+const pos=[['circle',20,25],['heart',75,25],['star',155,28],['moon',250,28],['moon',140,70],['star',75,80],['heart',195,90],['square',75,130],['star',140,130],['star',235,130],['heart',20,175],['moon',95,180],['moon',195,175],['circle',265,180]];
 b.innerHTML=`<style>.q1{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:center}@media(max-width:620px){.q1{grid-template-columns:1fr}}.field{position:relative;aspect-ratio:310/235;background:#fffbe9;border:4px solid #ffe28a;border-radius:24px}.it{position:absolute;border:0;background:none;padding:0;width:14%;line-height:0}.it svg{width:100%;height:auto}.it.seen{opacity:.45}.it.seen::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;font-size:1.6rem;font-weight:900;color:#139a6a;line-height:1}.chart{background:#f7f4ff;border-radius:24px;padding:10px;border:4px solid #e3dcff}.crow{display:flex;align-items:center;gap:6px;margin:6px 0}.cico{flex:0 0 42px;line-height:0}.cc{flex:1;aspect-ratio:1;max-width:46px;border-radius:10px;border:3px solid var(--ink);background:#fff;padding:0}.cc.on{background:var(--pink)}</style>
 <div class="q1"><div class="field">${pos.map((p,i)=>`<button class="it${s.seen.includes(i)?' seen':''}" data-i="${i}" aria-label="شکل" style="left:${p[1]/310*100}%;top:${p[2]/235*100}%">${shp(p[0],fl[p[0]],44)}</button>`).join('')}</div>
 <div class="chart">${kinds.map((k,r)=>`<div class="crow"><span class="cico">${shp(k,fl[k],40)}</span>${s.rows[r].map((v,c)=>`<button class="cc${v?' on':''}" data-r="${r}" data-c="${c}" aria-label="خانه"></button>`).join('')}</div>`).join('')}</div></div>`;
