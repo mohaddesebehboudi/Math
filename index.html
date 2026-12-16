@@ -745,6 +745,26 @@ const G={m:LG($('#g0',b),{cols:11,rows:6,given:[...GV],draws:s.m,onChange:save})
 b.onclick=e=>{const u=e.target.closest('[data-u]'),c=e.target.closest('[data-c]');if(u)G[u.dataset.u].undo();if(c)G[c.dataset.c].clear()}},
 check(s){const u=new Set(s.m.flat().filter(k=>!GV.has(k)));return u.size===TG.size&&[...TG].every(k=>u.has(k))}});
 
+
+/* ۱۱ تا ۱۳ | عدد قبل، بین و بعد */
+function makeNumberSequenceQuestion(kind,rows,say){
+ const answers=rows.map(x=>x[1]);
+ return {say,init:()=>({a:Array(rows.length).fill(-1)}),
+ render(b,s){
+  const styles='<style>.seq-list{max-width:680px;margin:12px auto;display:grid;gap:12px}.seq-row{display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,28px);padding:12px 10px;background:#fffdf6;border:2px solid #e5dfcf;border-radius:18px;box-shadow:0 4px 0 #d8d1c1;direction:ltr}.seq-num{min-width:42px;text-align:center;font-size:clamp(1.7rem,5vw,2.4rem);font-weight:900;color:#203849}.seq-slot{width:clamp(62px,13vw,88px);height:clamp(48px,10vw,62px);border:3px dashed #6fa5a0;border-radius:14px;background:#eef4e9;color:#174c55;font:inherit;font-size:1.9rem;font-weight:900}.seq-slot.filled{border-style:solid;background:#e2eee2}.seq-dash{width:clamp(42px,8vw,66px);height:7px;border-radius:9px;background:#e36b4e}.seq-label{font-size:1rem;color:#6d7b78;text-align:center;margin:0}</style>';
+  b.innerHTML=styles+'<div class="seq-list">'+rows.map((row,i)=>{
+   const parts=kind==='before'?[{n:row[0]},{slot:i},{dash:1}]:kind==='between'?[{n:row[0]},{slot:i},{n:row[2]}]:[{n:row[0]},{dash:1},{slot:i}];
+   return '<div class="seq-row">'+parts.map(p=>p.slot!==undefined?'<button class="seq-slot '+(s.a[i]>=0?'filled':'')+'" data-i="'+i+'">'+(s.a[i]>=0?fa(s.a[i]):'؟')+'</button>':p.dash?'<span class="seq-dash"></span>':'<span class="seq-num">'+fa(p.n)+'</span>').join('')+'</div>';
+  }).join('')+'</div>';
+  b.onclick=e=>{const slot=e.target.closest('.seq-slot');if(!slot)return;const i=+slot.dataset.i;pad([0,1,2,3,4,5,6,7,8,9],v=>{s.a[i]=v;save();this.render(b,s)},'عدد را انتخاب کن')};
+ },
+ check(s){return s.a.every((v,i)=>v===answers[i])}
+ };
+}
+Q.push(makeNumberSequenceQuestion('before',[[1,0],[4,3],[6,5],[8,7],[3,2]],'عددِ قبل از هر عدد را بنویس.'));
+Q.push(makeNumberSequenceQuestion('between',[[0,1,2],[3,4,5],[5,6,7],[7,8,9],[1,2,3]],'عددِ بین دو عدد را بنویس.'));
+Q.push(makeNumberSequenceQuestion('after',[[0,1],[2,3],[4,5],[6,7],[8,9]],'عددِ بعد از هر عدد را بنویس.'));
+
 /* ترتیب تصادفی سؤال‌ها؛ برای آزمون نیمه‌تمام ثابت می‌ماند */
 const ORDER_KEY=KEY+'-question-order';
 let questionOrder;
@@ -778,7 +798,7 @@ go('sEnd');A.fx('win');confetti(60);$('#cpBtn').onclick=()=>copy($('#rep').textC
 
 
 /* پاسخنامه */
-const QT=['شمارش و دسته‌بندی','جدول عددی','رنگ و دنباله','عدد و نشانه‌های شمارش','افزودن و بازشماری','رأس و ضلع','سه نمایش یک مقدار','الگوی جدول','تقارن محوری','امتداد مسیر'];
+const QT=['شمارش و دسته‌بندی','جدول عددی','رنگ و دنباله','عدد و نشانه‌های شمارش','افزودن و بازشماری','رأس و ضلع','سه نمایش یک مقدار','الگوی جدول','تقارن محوری','امتداد مسیر','عدد قبل','عدد بین','عدد بعد'];
 const SUM=[s=>['لبخند','نیم‌مربع','ماه','ستاره','دایره'].map((n,i)=>n+' '+fa(s.rows[i].reduce((a,b)=>a+b,0))).join('، '),
 s=>'خانه‌های خالی: '+BL.map(([r,c])=>s.v[r][c]?fa(s.v[r][c]):'؟').join(' - '),
 s=>{const m={y:0,r:0,b:0};s.c.forEach(x=>x&&m[x]++);return `زرد ${fa(m.y)}، قرمز ${fa(m.r)}، آبی ${fa(m.b)} | ادامه: ${s.a.map(v=>v?fa(v):'؟').join('،')} / ${s.b.map(v=>v?fa(v):'؟').join('،')}`},
@@ -788,7 +808,7 @@ s=>`گوشه‌ی قرمز ${fa(s.c.flat().filter(Boolean).length)} از ${fa(s.
 s=>'عدد/شکل/خط: '+s.p.map(p=>`${p.n?fa(p.n):'؟'}/${fa(p.s)}/${fa(p.t)}`).join(' | '),
 s=>`${fa(Object.values(s.c).filter(a=>a.length===2).length)} از ۵ خانه‌ی جدول پر شد`,
 s=>'خانه‌های رنگ‌شده در ۴ شکل: '+s.g.map(f=>fa(f.flat().filter(Boolean).length)).join(' / '),
-s=>`${fa(new Set(s.m.flat()).size)} پاره‌خط برای ادامه‌ی الگوها کشید`];
+s=>`${fa(new Set(s.m.flat()).size)} پاره‌خط برای ادامه‌ی الگوها کشید`,s=>'عددهای قبل: '+s.a.map(v=>v>=0?fa(v):'؟').join('، '),s=>'عددهای بین: '+s.a.map(v=>v>=0?fa(v):'؟').join('، '),s=>'عددهای بعد: '+s.a.map(v=>v>=0?fa(v):'؟').join('، ')];
 const originalQT=QT.slice(),originalSUM=SUM.slice();
 QT.splice(0,QT.length,...questionOrder.map(i=>originalQT[i]));
 SUM.splice(0,SUM.length,...questionOrder.map(i=>originalSUM[i]));
@@ -852,7 +872,7 @@ if(hero&&!hero.querySelector('.hero-copy')){
  const title=hero.querySelector('.h1');if(title)title.textContent='آزمایشگاه عدد و شکل';
  const subtitle=hero.querySelector('.h2');if(subtitle){subtitle.textContent='ریاضی پایه اول';subtitle.style.display='';}
  const sub=hero.querySelector('.sub');if(sub)sub.textContent='ببین، مقایسه کن، رابطه‌ها را کشف کن.';
- const chips=hero.querySelectorAll('.chip');if(chips.length)chips[0].textContent='۱۰ تمرین تعاملی';
+ const chips=hero.querySelectorAll('.chip');if(chips.length)chips[0].textContent='۱۳ تمرین تعاملی';
  const form=hero.querySelector('.form');if(form){const lab=form.querySelector('label');if(lab)lab.textContent='نام دانش‌آموز';const input=form.querySelector('input');if(input)input.placeholder='نام را اینجا بنویس';}
  const help=copy.querySelector('p[style*="margin:6px"]');if(help)help.textContent='کنترل صدا در دسترس توست.';
  const start=hero.querySelector('#goBtn');if(start)start.textContent='ورود به آزمایشگاه';
