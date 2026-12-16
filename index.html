@@ -624,16 +624,31 @@ ${K3.map((row,ri)=>`<div class="srow">${row.map((k,ci)=>{const i=ri*7+ci;return 
 b.onclick=e=>{const t=e.target.closest('[data-t]');if(t){s.tool=t.dataset.t;fx('tap');this.render(b,s);return}const sh=e.target.closest('.sh');if(sh){if(!s.tool){toast('اول یک رنگ انتخاب کن 🎨');return}s.c[+sh.dataset.i]=s.c[+sh.dataset.i]===s.tool?'':s.tool;fx('pop');save();this.render(b,s);return}const sl=e.target.closest('.slot');if(sl){pad([0,1,2,3,4,5,6,7,8,9],v=>{s[sl.dataset.k][+sl.dataset.j]=v;save();this.render(b,s)})}}},
 check(s){return K3.flat().every((k,i)=>s.c[i]===WANT3[k])&&same(s.a,[5,1,3])&&same(s.b,[6,2,4])}});
 /* ۴ */
-const G4=[{v:[2,3,4,5],t:'num'},{v:[3,4,5,6],t:'tal'}],GI=2;
-Q.push({say:'برای هر گروه، عدد و نشانه‌های شمارش را ثبت کن.',init:()=>({v:2,h:G4.map((g,gi)=>g.v.map((x,i)=>gi===0&&i===GI?x:0)),t:G4.map((g,gi)=>g.v.map((x,i)=>gi===1&&i===GI?x:0))}),
-render(b,s){const hx=`<svg viewBox="0 0 100 94" width="100%" style="position:absolute;inset:0;height:100%"><polygon points="25,4 75,4 97,47 75,90 25,90 3,47" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></svg>`;
-b.innerHTML=`<style>.hg{direction:ltr;display:flex;gap:6px;justify-content:center;margin:12px 0 4px}.hx{position:relative;flex:1;max-width:98px;aspect-ratio:100/94;display:flex;flex-direction:column}.hx>div{position:relative;flex:1;display:grid;place-items:center;cursor:pointer;min-height:0}.hx .hn{font-size:1.45rem;font-weight:900;color:var(--purpled);margin:12% 22% 0}.hx .ht{margin:0 18% 14%;border-top:2px dashed #d9d0ff}.hx .ht svg{width:auto!important;height:78%;max-width:100%}.hx .lk{background:#fff4c4;border-radius:10px;cursor:default}.hx .fl{background:#efe9ff;border-radius:10px}.hx .em{background:#faf8ff;border-radius:10px;outline:2px dashed #cfc2ff;outline-offset:-2px}.rr{display:block;margin:2px auto 10px}.lg4{text-align:center;font-weight:700;margin:6px 0 0;font-size:.95rem}</style>
-${G4.map((g,gi)=>`<div class="hg">${g.v.map((x,i)=>{const nl=gi===0&&i===GI,tl=gi===1&&i===GI,nv=s.h[gi][i],tv=s.t[gi][i];return `<div class="hx">${hx}<div class="hn ${nl?'lk':nv?'fl':'em'}" data-g="${gi}" data-i="${i}" data-k="n" aria-label="عدد">${nv?fa(nv):''}</div><div class="ht ${tl?'lk':tv?'fl':'em'}" data-g="${gi}" data-i="${i}" data-k="t" aria-label="چوب‌خط">${tally(tv,24)}</div></div>`}).join('')}</div><button class="btn sm rr" data-r="${gi}">↺ پاک کردن چوب‌خط‌ها</button>`).join('')}
-<p class="lg4">برای هر دسته، تعداد را در دو نمایش مکمل ثبت کن.</p>`;
-b.onclick=e=>{const r=e.target.closest('[data-r]');if(r){const g=+r.dataset.r;s.t[g]=s.t[g].map((v,i)=>g===1&&i===GI?v:0);fx('tap');save();this.render(b,s);return}
-const x=e.target.closest('[data-k]');if(!x||x.classList.contains('lk'))return;const g=+x.dataset.g,i=+x.dataset.i;
-if(x.dataset.k==='n'){pad([0,1,2,3,4,5,6,7,8,9],v=>{s.h[g][i]=v;save();this.render(b,s)})}else{if(s.t[g][i]<9)s.t[g][i]++;fx('pop');save();this.render(b,s)}}},
-check(s){return G4.every((g,gi)=>g.v.every((x,i)=>s.h[gi][i]===x&&s.t[gi][i]===x))}});
+const G4=[1,3,8,2,4,6,7,5];
+Q.push({say:'برای هر شش‌ضلعی، عدد و نشانه‌های شمارش را کامل کن.',init:()=>({n:G4.map((v,i)=>i<4?v:0),t:G4.map((v,i)=>i<4?0:v)}),
+render(b,s){
+const hx=`<svg viewBox="0 0 100 94" aria-hidden="true"><polygon points="25,4 75,4 97,47 75,90 25,90 3,47" fill="#fffdf7" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
+b.innerHTML=`<style>
+.g4grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:760px;margin:12px auto;direction:ltr}
+.hx4{position:relative;aspect-ratio:100/94;min-width:0;display:grid;grid-template-rows:1fr 1fr;align-items:center;justify-items:center;padding:12% 18%}
+.hx4>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hx4 .n4,.hx4 .t4{position:relative;z-index:1;width:100%;height:100%;display:grid;place-items:center;min-width:0}
+.hx4 .n4{font-size:clamp(1.2rem,3vw,1.8rem);font-weight:900;color:#315c59}
+.hx4 .t4{border-top:1.5px dashed #c9c4b5}
+.hx4 .t4 svg{width:100%;height:78%;max-width:100%}
+.hx4 .entry{cursor:pointer}
+.hx4 .entry.n4{background:#f4f0e4;border-radius:8px}
+.hx4 .entry.t4{background:#f4f0e4;border-radius:0 0 8px 8px}
+.hx4 .fixed{cursor:default}
+@media(max-width:600px){.g4grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:420px}.hx4{padding:12% 17%}.hx4 .n4{font-size:1.45rem}}
+</style>
+<div class="g4grid">${G4.map((v,i)=>{const numberGiven=i<4,number=s.n[i],tallyValue=s.t[i];return `<div class="hx4">${hx}
+<div class="n4 ${numberGiven?'fixed':'entry'}" data-i="${i}" data-k="n" aria-label="عدد">${numberGiven?fa(v):(number?fa(number):'')}</div>
+<div class="t4 ${numberGiven?'entry':'fixed'}" data-i="${i}" data-k="t" aria-label="چوب‌خط">${numberGiven?tally(tallyValue,24):tally(v,24)}</div>
+</div>`}).join('')}</div>`;
+b.onclick=e=>{const x=e.target.closest('[data-k]');if(!x||x.classList.contains('fixed'))return;const i=+x.dataset.i;if(x.dataset.k==='n'){pad([1,2,3,4,5,6,7,8,9],v=>{s.n[i]=v;save();this.render(b,s)})}else{if(s.t[i]<9)s.t[i]++;save();this.render(b,s)}};
+},
+check(s){return G4.every((v,i)=>s.n[i]===v&&s.t[i]===v)}});
 /* ۵ */
 const B5=[3,1,2];
 Q.push({say:'به هر دسته دو دایره بیفزا و تعداد نهایی را با خط‌های شمارش نشان بده.',init:()=>({a:B5.map(()=>[0,0,0,0]),t:[0,0,0]}),
@@ -760,7 +775,7 @@ const QT=['شمارش و دسته‌بندی','جدول عددی','رنگ و د�
 const SUM=[s=>['لبخند','نیم‌مربع','ماه','ستاره','دایره'].map((n,i)=>n+' '+fa(s.rows[i].reduce((a,b)=>a+b,0))).join('، '),
 s=>'خانه‌های خالی: '+BL.map(([r,c])=>s.v[r][c]?fa(s.v[r][c]):'؟').join(' - '),
 s=>{const m={y:0,r:0,b:0};s.c.forEach(x=>x&&m[x]++);return `زرد ${fa(m.y)}، قرمز ${fa(m.r)}، آبی ${fa(m.b)} | ادامه: ${s.a.map(v=>v?fa(v):'؟').join('،')} / ${s.b.map(v=>v?fa(v):'؟').join('،')}`},
-s=>'عدد(چوب‌خط): '+s.h.map((g,gi)=>g.map((v,i)=>`${v?fa(v):'؟'}(${fa(s.t[gi][i])})`).join('، ')).join(' / '),
+s=>'عدد و چوب‌خط: '+G4.map((v,i)=>`${s.n[i]?fa(s.n[i]):'؟'} (${fa(s.t[i])} خط)`).join('، '),
 s=>s.a.map((a,i)=>`${fa(a.reduce((x,y)=>x+y,0))} شکل و ${fa(s.t[i])} خط`).join(' | '),
 s=>`گوشه‌ی قرمز ${fa(s.c.flat().filter(Boolean).length)} از ${fa(s.c.flat().length)} • میله‌ی آبی ${fa(s.s.flat().filter(Boolean).length)} از ${fa(s.s.flat().length)}`,
 s=>'عدد/شکل/خط: '+s.p.map(p=>`${p.n?fa(p.n):'؟'}/${fa(p.s)}/${fa(p.t)}`).join(' | '),
@@ -808,7 +823,7 @@ $('#tBtn').onclick=()=>{tmOpen(`<h2 class="big" style="font-size:1.6rem">🔒 ب
 $('#pinX').onclick=()=>$('#tm').classList.add('hid');$('#pinOk').onclick=async()=>{const bytes=new TextEncoder().encode($('#pin').value);const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(x=>x.toString(16).padStart(2,'0')).join('');if(digest===TEACHER_PIN)tmList();else{toast('رمز درست نیست');$('#pin').value=''}}};
 
 /* بازیابی آزمون نیمه‌تمام */
-try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&o.st&&o.st.length===N&&!o.fin&&o.name){if(!Array.isArray(o.order)){o.st=questionOrder.map(i=>o.st[i]);o.res=questionOrder.map(i=>o.res[i]);o.order=[...questionOrder]}if(o.st[questionOrder.indexOf(3)]?.v!==2)o.st[questionOrder.indexOf(3)]=Q[questionOrder.indexOf(3)].init();S=o;$('#resBtn').classList.remove('hid');$('#resBtn').textContent='ادامه‌ی آزمون '+o.name+' ▶'}}}catch(e){}
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&o.st&&o.st.length===N&&!o.fin&&o.name){if(!Array.isArray(o.order)){o.st=questionOrder.map(i=>o.st[i]);o.res=questionOrder.map(i=>o.res[i]);o.order=[...questionOrder]}if(!Array.isArray(o.st[questionOrder.indexOf(3)]?.n)||!Array.isArray(o.st[questionOrder.indexOf(3)]?.t))o.st[questionOrder.indexOf(3)]=Q[questionOrder.indexOf(3)].init();S=o;$('#resBtn').classList.remove('hid');$('#resBtn').textContent='ادامه‌ی آزمون '+o.name+' ▶'}}}catch(e){}
 })();
 </script>
 <script id="independent-copy">
