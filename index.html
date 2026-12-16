@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>آزمون تعاملی ریاضی پایه اول</title>
+<title>آزمایشگاه عدد و شکل | تمرین تعاملی ریاضی</title>
 <meta name="claude:search" content="آزمون تعاملی ریاضی پایه اول ابتدایی به زبان فارسی با ۱۰ سؤال شکل، شمارش، الگو و تقارن. دانش‌آموز با لمس و رنگ‌آمیزی پاسخ می‌دهد و موسیقی و صدای شاد دارد. ظاهری رنگارنگ و کودکانه با دو شخصیت کارتونی دارد. شبیه بازی آموزشی آنلاین یا کوییز مصور است.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 <style id="grab3d-redesign">
 :root{--ink:#20345b;--pink:#ff6b8a;--pinkd:#d94b6b;--purple:#5865d9;--purpled:#3844a9;--teal:#22b8a7;--teald:#128779;--sun:#ffd166;--sund:#d8a53b;--sky:#48a9e8;--card:#fff}
 body{background:radial-gradient(ellipse at 12% 8%,#fff5d8 0,transparent 28%),radial-gradient(ellipse at 88% 18%,#d9f6f1 0,transparent 30%),linear-gradient(145deg,#dcecff 0%,#e9e7ff 52%,#d9f5ef 100%) fixed;color:var(--ink)}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:url("https://grab3d.com/m/3d-icons/ui-basics-1/icons/star.webp"),url("https://grab3d.com/m/3d-icons/ui-basics-1/icons/heart.webp");background-repeat:no-repeat;background-size:76px,62px;background-position:4% 18%,96% 78%;opacity:.22}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:url(""),url("");background-repeat:no-repeat;background-size:76px,62px;background-position:4% 18%,96% 78%;opacity:.22}
 .wrap{max-width:1040px;padding-top:22px}
 .card{border:1px solid rgba(255,255,255,.92);border-radius:30px;background:rgba(255,255,255,.94);box-shadow:0 5px 0 rgba(68,83,160,.12),0 22px 55px rgba(34,54,104,.14);backdrop-filter:blur(12px)}
 .hero{padding:30px 22px 28px;background:linear-gradient(145deg,#ffffff 0%,#f3f5ff 58%,#e8fbf6 100%);overflow:hidden}
@@ -213,7 +213,135 @@ body{background-image:linear-gradient(90deg,transparent 49px,rgba(23,43,58,.045)
 .rep,.how{background:#f1eee4!important;border-radius:4px!important}
 #toast{border-radius:4px!important;background:#172b3a!important}
 @media(max-width:600px){.hero{text-align:center!important}.hero:before{margin:-22px 0 20px}}
-</style></head>
+</style>
+<style id="atelier-redesign-v2">
+@font-face{font-family:Koodak;src:url('https://rtlfonts.com/fonts/koodak/Koodak_rtlfonts.com.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+:root{--ink:#203849;--deep:#142d3b;--paper:#f5f0e4;--white:#fffdf6;--line:#d8d1c1;--coral:#e36b4e;--gold:#f2c65d;--sage:#6fa5a0;--blue:#466c91;--muted:#6d7b78;--shadow:0 18px 48px rgba(20,45,59,.12)}
+*{box-sizing:border-box}
+html,body{font-family:Koodak,Tahoma,sans-serif!important;color:var(--ink)!important}
+body{min-height:100vh;background-color:var(--paper)!important;background-image:linear-gradient(rgba(32,56,73,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(32,56,73,.035) 1px,transparent 1px)!important;background-size:28px 28px!important}
+body:before{display:none!important}
+.wrap{max-width:1180px!important;padding:30px 22px 132px!important;position:relative;z-index:1}
+.card{background:var(--white)!important;border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:var(--shadow)!important;backdrop-filter:none!important}
+#sStart{max-width:1120px!important;padding-top:5vh!important}
+.hero{min-height:600px;padding:48px clamp(22px,5vw,68px)!important;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);grid-template-areas:"copy visual";align-items:center;gap:28px;text-align:right!important;overflow:hidden;background:var(--white)!important;position:relative}
+.hero:before{content:"";position:absolute;inset:0 auto 0 0;width:12px;background:repeating-linear-gradient(180deg,var(--coral) 0 54px,var(--gold) 54px 108px,var(--sage) 108px 162px)}
+.hero:after{content:"01 / 10";position:absolute;bottom:22px;left:28px;font:700 12px/1 monospace;letter-spacing:3px;color:#a6a18f}
+.hero-copy{grid-area:copy;position:relative;z-index:2}
+.hero-visual{grid-area:visual;min-height:380px;display:grid;place-items:center;position:relative;background:#e8eee7;border-radius:48% 48% 22px 22px;overflow:hidden}
+.hero-visual:before,.hero-visual:after{content:"";position:absolute;border:1px solid #6fa5a0;opacity:.5;border-radius:50%;width:310px;height:310px}
+.hero-visual:after{width:230px;height:230px}
+.hero-visual svg{width:min(100%,410px);height:auto;position:relative;z-index:1;filter:drop-shadow(0 16px 10px #20384920)}
+.hero .logo{display:none!important}
+.hero .school{font-size:1rem;color:var(--sage)!important;font-weight:700;letter-spacing:1px;margin:0 0 20px}
+.hero .h1{font-size:clamp(3.2rem,7vw,6.4rem)!important;line-height:1.04!important;color:var(--deep)!important;background:none!important;-webkit-text-fill-color:var(--deep)!important;margin:0 0 8px!important;letter-spacing:-1px}
+.hero .h2{font-size:clamp(1.35rem,3vw,2rem)!important;color:var(--coral)!important;margin:0 0 18px!important}
+.hero .sub{font-size:1.18rem;color:var(--muted)!important;max-width:450px;margin:0 0 18px}
+.hero .chip{display:inline-flex;align-items:center;background:transparent!important;border:1px solid var(--line)!important;border-radius:4px!important;padding:6px 12px;margin:0 0 22px 7px!important;color:var(--muted)!important;font-size:.92rem}
+.hero .chars{display:none!important}
+.legacy-art-mount{display:none!important}
+.form{max-width:460px!important;margin:12px 0 18px!important;display:block!important}
+.form label{display:block;color:var(--deep)!important;font-size:1.05rem!important;margin:0 0 8px!important}
+.form input{width:100%;border:1px solid #c8d2c7!important;border-radius:8px!important;background:#fff!important;padding:15px 18px!important;font-size:1.25rem!important;box-shadow:none!important}
+.form input:focus{border-color:var(--sage)!important;box-shadow:0 0 0 4px #6fa5a022!important}
+#goBtn{min-width:220px!important;background:var(--deep)!important;color:#fff!important;border-radius:7px!important;box-shadow:0 5px 0 #0b202b!important;font-size:1.25rem!important;padding:15px 28px!important}
+#goBtn:after{content:"  ↗";font:700 1rem monospace}
+.btn{border:0!important;border-radius:7px!important;background:var(--deep)!important;color:#fff!important;box-shadow:0 4px 0 #0b202b!important;min-height:48px!important;padding:11px 22px!important;font-weight:700!important;transition:transform .15s,filter .15s!important}
+.btn:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.btn:active{transform:translateY(2px)!important;box-shadow:0 1px 0 #0b202b!important}
+.btn.pink{background:var(--coral)!important;box-shadow:0 4px 0 #ad4b35!important}
+.btn.teal{background:var(--sage)!important;box-shadow:0 4px 0 #4e817d!important}
+.btn.sun{background:var(--gold)!important;color:var(--deep)!important;box-shadow:0 4px 0 #bd913d!important}
+.foot{justify-content:flex-start!important;color:var(--muted)!important;font-size:.88rem;margin-top:24px!important}
+.foot button.link{color:var(--blue)!important}
+#sQuiz{max-width:1240px!important;padding-top:20px!important}
+.mission-layout{display:grid;grid-template-columns:112px minmax(0,1fr);gap:22px;align-items:start}
+.mission-index{grid-column:1;grid-row:1;background:var(--deep);border-radius:16px;padding:14px 10px;position:sticky;top:18px;min-height:440px}
+.mission-index:before{content:"مسیر تمرین";display:block;color:#d9e3d8;font-size:.95rem;text-align:center;margin:3px 0 16px}
+.mission-index .path{display:flex;flex-direction:column;gap:9px;margin:0!important}
+.path button{max-width:none!important;width:100%;height:43px!important;border:1px solid #526775!important;border-radius:6px!important;background:#294653!important;color:#e8eee7!important;box-shadow:none!important;font-size:1rem!important}
+.path button.cur{background:var(--gold)!important;color:var(--deep)!important;border-color:var(--gold)!important;transform:translateX(-4px)!important}
+.path button.got{background:var(--sage)!important;color:#102f36!important;border-color:var(--sage)!important}
+.path button.lost{background:#9e5948!important;color:white!important}
+.path button:after{display:none!important}
+.mission-main{grid-column:2;grid-row:1;min-width:0}
+.bar{background:var(--deep);border-radius:13px;padding:12px 18px!important;margin:0 0 16px!important;min-height:66px}
+.bar .ttl{font-size:1.25rem!important;color:#fff!important;white-space:normal!important}
+.tools{gap:8px}
+.ibtn{width:42px!important;height:42px!important;border:1px solid #637984!important;border-radius:7px!important;background:#294653!important;color:white!important;box-shadow:none!important;font-size:.88rem!important}
+#stage{padding:0!important;border:1px solid var(--line)!important;border-radius:16px!important;overflow:hidden;background:var(--white)!important}
+.mas{margin:0!important;padding:22px 24px!important;background:#e8eee7;border-bottom:1px solid #d5ded3;gap:12px!important}
+.mas .av{display:none!important}
+.bub{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;color:var(--deep)!important;font-size:1.2rem!important;line-height:1.6}
+.bub:before{display:none!important}
+.bub .qn{background:var(--coral)!important;border-radius:4px!important;padding:3px 10px!important;font:700 .95rem Koodak!important;color:#fff!important}
+.say{width:auto!important;height:auto!important;padding:6px 12px!important;border:1px solid #c4d2c7!important;border-radius:5px!important;background:transparent!important;box-shadow:none!important;font-size:.9rem!important;color:var(--deep)!important}
+.qbox{margin:0!important;min-height:320px!important;padding:clamp(18px,3vw,34px)!important;border:0!important;border-radius:0!important;background:var(--white)!important;box-shadow:none!important;overflow:visible!important}
+.qbox:before,.qbox .q3d-art{display:none!important}
+.qbox [class*="field"],.qbox .chart,.qbox .q1>div{border-radius:10px!important}
+.qbox svg{max-width:100%;height:auto}
+.qbox button{touch-action:manipulation}
+.qbox .cc,.qbox .pb,.qbox .slot,.qbox .keys button{border-radius:6px!important}
+.qbox .cc{border:1px solid #aebdb5!important;background:#fff!important}
+.qbox .cc.on{background:var(--gold)!important;border-color:#bf8e32!important}
+.qbox .chart{background:#f0f3eb!important;border:1px solid #d3ddd1!important}
+.qbox .field{background:#f7f1df!important;border:1px solid #dfd4b8!important}
+.qbox .pb{border:1px solid #c5d0c7!important}
+.qbox .pb.on{background:#dce9e1!important;border-color:var(--sage)!important;box-shadow:inset 0 0 0 2px var(--sage)!important}
+.qbox .slot{border:1px solid #bdc9bc!important;background:#f4f5ec!important}
+.qbox .slot.fill{background:#e2eee3!important}
+.qbox .sw{border-color:var(--deep)!important}
+.msg{min-height:44px!important;margin:12px 4px!important;text-align:right!important;font-size:1rem!important;color:var(--blue)!important}
+.msg.good{color:#3e806d!important}.msg.bad{color:var(--coral)!important}
+.nav{position:fixed!important;bottom:0!important;left:0!important;right:0!important;z-index:30!important;background:rgba(245,240,228,.96)!important;border-top:1px solid var(--line)!important;padding:12px 18px!important;backdrop-filter:blur(12px)}
+.nav .in{max-width:1120px!important;display:flex!important;justify-content:space-between!important;gap:12px!important}
+.nav .btn{min-width:130px}
+#sEnd,#sSheet{max-width:1000px!important}
+#endCard{padding:clamp(20px,4vw,48px)!important;text-align:center;background:var(--white)!important}
+#endCard .big{font-size:clamp(2rem,5vw,3.8rem)!important;color:var(--deep)!important}
+#endCard .cert{max-width:680px!important;margin:22px auto!important}
+#endCard .cert svg{filter:none!important;border:1px solid var(--line);border-radius:12px}
+#endCard .rep{max-width:680px!important;background:#edf1e9!important;border:1px solid #d7dfd3!important;border-radius:8px!important;color:var(--deep)!important}
+#endCard .btns{gap:10px!important}
+#sSheet .how{max-width:720px!important;background:#e8eee7!important;border:1px solid #d1dbd0!important;border-radius:8px!important}
+.paper{max-width:760px!important;border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:none!important}
+.paper .ph{background:var(--deep)!important;color:#fff!important}
+.paper .inf,.paper .pf{background:#edf1e9!important}
+.paper .inf div{border:1px solid var(--line)!important;border-radius:6px!important}
+.paper .scr .n{color:var(--coral)!important}
+.paper .pr1{border-top:1px solid var(--line)!important}
+.paper .pr1 .no{background:var(--sage)!important;color:var(--deep)!important;border-radius:5px!important}
+.paper .code{border-color:var(--sage)!important}
+#tm{background:rgba(20,45,59,.76)!important}
+#tmIn{border-radius:12px!important}
+#toast{border-radius:6px!important;background:var(--deep)!important;box-shadow:0 8px 24px #142d3b33!important}
+#fx{display:none!important}
+@media(max-width:760px){
+ .wrap{padding:12px 12px 116px!important}
+ #sStart{padding-top:12px!important}
+ .hero{grid-template-columns:1fr;grid-template-areas:"visual" "copy";min-height:0;padding:24px 20px 34px!important;gap:18px}
+ .hero:before{width:7px}
+ .hero:after{bottom:14px;left:14px}
+ .hero-visual{min-height:220px;border-radius:140px 140px 14px 14px}
+ .hero-visual svg{max-height:240px}
+ .hero .h1{font-size:clamp(2.7rem,12vw,4.2rem)!important}
+ .mission-layout{grid-template-columns:1fr;gap:12px}
+ .mission-index{grid-column:1;grid-row:1;position:static;min-height:0;padding:10px 12px}
+ .mission-index:before{margin:0 0 8px}
+ .mission-index .path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .path button{height:36px!important;font-size:.9rem!important}
+ .path button.cur{transform:translateY(-2px)!important}
+ .mission-main{grid-column:1;grid-row:2}
+ .bar{margin-bottom:10px!important}
+ .mas{padding:16px!important}
+ .qbox{min-height:280px!important;padding:18px 12px!important}
+ .nav .in{gap:8px!important}
+ .nav .btn{min-width:0;flex:1;padding:10px 8px!important;font-size:.95rem!important}
+}
+@media(max-width:390px){.hero .chip{font-size:.8rem}.mission-index .path{grid-template-columns:repeat(5,1fr)}.nav .btn{font-size:.86rem!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
 <body>
 <div id="bg" aria-hidden="true"></div>
 <div id="fx" aria-hidden="true"></div>
@@ -268,18 +396,18 @@ body{background-image:linear-gradient(90deg,transparent 49px,rgba(23,43,58,.045)
 .logo{width:74px;height:74px;display:block;margin:0 auto}
 </style>
 <section class="card hero">
-  <img class="logo grab-hero-icon" src="https://grab3d.com/m/3d-icons/ui-basics-1/icons/rocket.webp" alt="" draggable="false">
-  <p class="school">بازی آموزشی ریاضی پایه اول</p>
-  <h1 class="h1">کارگاه عددها</h1>
+  
+  <p class="school">آزمایشگاه دیداری ریاضی</p>
+  <h1 class="h1">آزمایشگاه عدد و شکل</h1>
   <p class="h2">ریاضی پایه اول</p>
-  <p class="sub">ماجراجویی در دنیای عددها و شکل‌ها</p>
-  <span class="chip">سال تحصیلی ۱۴۰۵-۱۴۰۶</span><span class="chip">🎵 همراه با موسیقی</span>
+  <p class="sub">یک تجربه‌ی دیداری برای کشف رابطه‌ها</p>
+  <span class="chip">پایه‌ی اول | دفتر تمرین تعاملی</span><span class="chip">صدای همراه قابل تنظیم</span>
   <div class="chars"><div id="gA" style="width:36%;max-width:170px"></div><div style="font-size:3.2rem;line-height:1">🌈</div><div id="gB" style="width:36%;max-width:170px"></div></div>
   <div class="form single-name"><div><label for="fn">نام زیبایت</label><input id="fn" autocomplete="off" maxlength="40" placeholder="نام زیبایت را بنویس"></div></div>
-  <p style="margin:6px 0 16px;font-size:.95rem">برای شنیدن موسیقی صدای گوشی یا تبلت را باز کن 🔊</p>
-  <button id="goBtn" class="btn pink" style="font-size:1.5rem;padding:16px 44px">بزن بریم⚡</button>
-  <div style="margin-top:14px"><button id="resBtn" class="btn teal hid">ادامه‌ی کار نیمه‌تمام ▶</button></div>
-  <div class="foot"><span>🎨 معلم: بهار احمدی</span><button class="link" id="tBtn">میز معلم</button></div>
+  <p style="margin:6px 0 16px;font-size:.95rem">صدای همراه را از کنترل‌های بالای صفحه تنظیم کن.</p>
+  <button id="goBtn" class="btn pink" style="font-size:1.5rem;padding:16px 44px">ورود به آزمایشگاه</button>
+  <div style="margin-top:14px"><button id="resBtn" class="btn teal hid">ادامه‌ی تمرین</button></div>
+  <div class="foot"><span>🎨 معلم: بهار احمدی</span><button class="link" id="tBtn">بخش آموزگار</button></div>
 </section>
 </main>
 
@@ -295,7 +423,7 @@ body{background-image:linear-gradient(90deg,transparent 49px,rgba(23,43,58,.045)
 .path button{flex:1;max-width:60px;height:44px;border-radius:16px;border:3px solid #fff;background:#ffffffaa;font-weight:900;font-size:1.05rem;position:relative;padding:0}
 .path button.cur{background:var(--sun);transform:translateY(-3px);box-shadow:0 5px 0 var(--sund)}
 .path button.got{background:#d7f7e8;border-color:#7ae0b0}
-.path button.got::after{content:'⭐';position:absolute;top:-12px;left:-4px;font-size:1rem}
+.path button.got::after{content:'نشان';position:absolute;top:-12px;left:-4px;font-size:1rem}
 .path button.lost{background:#ffe1e6}
 .mas{display:flex;gap:10px;align-items:center;margin-bottom:12px}
 .mas .av{flex:0 0 92px}.mas .av svg{width:92px;height:auto;display:block}
@@ -330,19 +458,19 @@ body{background-image:linear-gradient(90deg,transparent 49px,rgba(23,43,58,.045)
 .keys .x{background:#ffe1e6;box-shadow:0 5px 0 #ffc2cc;color:#d2475f;font-size:1.1rem}
 </style>
 <div class="bar">
-  <div class="ttl">کارگاه عددها ریاضی</div>
-  <div class="tools"><button class="ibtn" id="mBtn" title="موسیقی" aria-label="موسیقی">🎵</button><button class="ibtn" id="sBtn" title="صدای جلوه‌ها" aria-label="صدای جلوه‌ها">🔔</button></div>
+  <div class="ttl">آزمایشگاه عدد و شکل ریاضی</div>
+  <div class="tools"><button class="ibtn" id="mBtn" title="موسیقی" aria-label="موسیقی">موسیقی</button><button class="ibtn" id="sBtn" title="صدای جلوه‌ها" aria-label="صدای جلوه‌ها">افکت</button></div>
 </div>
 <nav class="path" id="path" aria-label="سؤال‌ها"></nav>
 <section class="card" id="stage">
-  <div class="mas"><div class="av" id="av"></div><div class="bub"><span class="qn" id="qn">۱</span><span id="qt"></span><button class="say" id="sayBtn" aria-label="بخوان">🔊</button></div></div>
+  <div class="mas"><div class="av" id="av"></div><div class="bub"><span class="qn" id="qn">۱</span><span id="qt"></span><button class="say" id="sayBtn" aria-label="بخوان">پخش متن</button></div></div>
   <div class="qbox" id="qbox"></div>
 </section>
 <div class="msg" id="msg" aria-live="polite"></div>
 <div class="nav"><div class="in">
-  <button class="btn" id="prev">گام قبل</button>
-  <button class="btn teal mid" id="chk">ثبت پاسخ</button>
-  <button class="btn pink" id="next">گام بعد</button>
+  <button class="btn" id="prev">قبلی</button>
+  <button class="btn teal mid" id="chk">بررسی پاسخ</button>
+  <button class="btn pink" id="next">بعدی</button>
 </div></div>
 </main>
 
@@ -384,10 +512,10 @@ body{background-image:linear-gradient(90deg,transparent 49px,rgba(23,43,58,.045)
 .pf{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:#f7f4ff;font-size:.8rem;border-top:3px dashed #cfc2ff}
 .pf .code{font-family:monospace;font-weight:900;font-size:1rem;letter-spacing:1px;direction:ltr;background:#fff;border:2px solid var(--purple);border-radius:10px;padding:2px 10px}
 </style>
-<div class="how">📸 <b>پاسخنامه‌ات آماده است!</b>
-<ol><li>از همین صفحه <b>اسکرین‌شات (عکس از صفحه)</b> بگیر.</li><li>اگر همه‌ی صفحه در یک عکس جا نشد، دو عکس بگیر یا از اسکرین‌شات بلند استفاده کن.</li><li>عکس را برای معلمت بفرست. 💌</li></ol></div>
+<div class="how">📸 <b>گزارش تمرین آماده است.</b>
+<ol><li>از همین صفحه <b>تصویر از صفحه</b> بگیر.</li><li>اگر همه‌ی صفحه در یک عکس جا نشد، دو عکس بگیر یا از اسکرین‌شات بلند استفاده کن.</li><li>عکس را برای معلمت بفرست. 💌</li></ol></div>
 <div class="paper" id="paper"></div>
-<div class="btns" style="margin:14px 0"><button class="btn teal" id="shCp">📋 کپی گزارش متنی</button><button class="btn" id="shBack">▶ برگشت</button></div>
+<div class="btns" style="margin:14px 0"><button class="btn teal" id="shCp">📋 کپی متن گزارش</button><button class="btn" id="shBack">▶ برگشت</button></div>
 </main>
 
 <!-- مودال‌ها -->
@@ -408,8 +536,8 @@ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const A={ctx:null,music:true,sfx:true,timer:null,bar:0,next:0};
 A.init=()=>{if(A.ctx){A.ctx.resume&&A.ctx.resume();return}try{const C=window.AudioContext||window.webkitAudioContext;A.ctx=new C();A.mg=A.ctx.createGain();A.mg.gain.value=.15;A.mg.connect(A.ctx.destination);A.sg=A.ctx.createGain();A.sg.gain.value=.35;A.sg.connect(A.ctx.destination)}catch(e){}};
 A.tone=(f,t,d,ty,v,dest)=>{const c=A.ctx,o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dest);o.start(t);o.stop(t+d+.05)};
-const MEL=[[587,698,880,698,784,659,587,0],[659,784,988,784,880,784,659,0],[523,659,784,880,784,659,523,0],[587,698,784,698,659,587,523,0]];
-const BASS=[147,165,131,147],CH=[[294,370,440],[330,392,494],[262,330,392],[294,370,440]];
+const MEL=[[392,494,587,659,587,494,440,0],[440,554,659,740,659,554,494,0],[349,440,523,587,523,440,392,0],[392,494,587,698,659,587,494,0]];
+const BASS=[98,110,87,98],CH=[[196,247,294],[220,277,330],[175,220,262],[196,247,294]];
 A.sched=()=>{if(!A.ctx||!A.music)return;const c=A.ctx;if(A.next<c.currentTime)A.next=c.currentTime+.05;while(A.next<c.currentTime+1.2){const b=A.bar%4,e=.27;
 MEL[b].forEach((f,i)=>f&&A.tone(f,A.next+i*e,.43,'sine',.48,A.mg));
 A.tone(BASS[b],A.next,e*4,'sine',.6,A.mg);A.tone(BASS[b],A.next+e*4,e*4,'sine',.5,A.mg);
@@ -428,24 +556,32 @@ document.addEventListener('visibilitychange',()=>{if(!A.ctx)return;document.hidd
 /* ---------- ابزارها ---------- */
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
 function speak(t){try{if(!('speechSynthesis' in window)){toast('این دستگاه صدای خواندن ندارد');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fa-IR';u.rate=.85;const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^fa/i.test(v.lang));if(v)u.voice=v;else if(vs.length)toast('صدای فارسی روی این دستگاه نصب نیست');speechSynthesis.speak(u)}catch(e){}}
-function confetti(n=34){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const f=$('#fx'),em=['⭐','🎈','🌟','💖','🎉','🔷','🔺','🟡'];for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent=rnd(em);s.style.left=Math.random()*100+'%';s.style.animationDelay=Math.random()*.6+'s';s.style.fontSize=18+Math.random()*18+'px';f.appendChild(s);setTimeout(()=>s.remove(),3200)}}
+function confetti(n=34){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const f=$('#fx'),em=['نشان','🎈','🌟','💖','🎉','🔷','🔺','🟡'];for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent=rnd(em);s.style.left=Math.random()*100+'%';s.style.animationDelay=Math.random()*.6+'s';s.style.fontSize=18+Math.random()*18+'px';f.appendChild(s);setTimeout(()=>s.remove(),3200)}}
 function pad(digits,cb,title){const ov=$('#pad'),k=$('#keys');$('.sheet h3').textContent=title||'چه عددی؟';k.innerHTML=digits.map(d=>`<button data-v="${d}">${fa(d)}</button>`).join('')+'<button class="x" data-v="">پاک</button><button class="x" data-v="x">✕</button>';ov.classList.remove('hid');
 ov.onclick=e=>{const b=e.target.closest('button');if(b){const v=b.dataset.v;if(v==='x'){ov.classList.add('hid');return}fx('pop');cb(v===''?0:+v);ov.classList.add('hid')}else if(e.target===ov)ov.classList.add('hid')}}
 
 /* ---------- شکل‌ها ---------- */
 const sp=(cx,cy,R,r)=>{const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;p.push((cx+q*Math.cos(a)).toFixed(1)+','+(cy+q*Math.sin(a)).toFixed(1))}return p.join(' ')};
 function shp(k,fill,size){fill=fill||'#fff';size=size||40;
-const art={circle:'https://grab3d.com/m/sphere-model/sphere-model-3d-model.webp',star:'https://grab3d.com/m/3d-icons/ui-basics-1/icons/star.webp',moon:'https://grab3d.com/m/3d-icons/weather-nature/icons/moon.webp',half:'https://grab3d.com/m/3d-icons/weather-nature/icons/moon.webp'};
-if(art[k])return '<img class="grab-question-shape" src="'+art[k]+'" width="'+size+'" height="'+size+'" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">';
-const st='stroke="'+INK+'" stroke-width="2.6" stroke-linejoin="round"',f='fill="'+fill+'"';
-const b={square:'<rect x="6" y="6" width="28" height="28" rx="3" '+f+' '+st+'/>',tri:'<polygon points="20,5 36,34 4,34" '+f+' '+st+'/>',trid:'<polygon points="4,6 36,6 20,35" '+f+' '+st+'/>',smile:'<circle cx="20" cy="20" r="15" '+f+' '+st+'/><circle cx="14.5" cy="16" r="2" fill="'+INK+'"/><circle cx="25.5" cy="16" r="2" fill="'+INK+'"/><path d="M12 24Q20 32 28 24" fill="none" stroke="'+INK+'" stroke-width="2.4" stroke-linecap="round"/>'}[k];
-return '<svg viewBox="0 0 40 40" width="'+size+'" height="'+size+'" aria-hidden="true">'+(b||'')+'</svg>'}
+const st='stroke="#203849" stroke-width="2.4" stroke-linejoin="round"',f='fill="'+fill+'"';
+const b={
+circle:'<circle cx="20" cy="20" r="15" '+f+' '+st+'/>',
+star:'<path d="M20 3 24.5 14.5 37 15.5 27.5 23.5 30.5 36 20 29 9.5 36 12.5 23.5 3 15.5 15.5 14.5Z" '+f+' '+st+'/>',
+moon:'<path d="M29 5A16 16 0 1 0 35 29 13 13 0 0 1 29 5Z" '+f+' '+st+'/>',
+half:'<path d="M20 4A16 16 0 0 0 20 36Z" '+f+' '+st+'/><path d="M20 4V36" fill="none" stroke="#203849" stroke-width="2"/>',
+square:'<rect x="6" y="6" width="28" height="28" rx="3" '+f+' '+st+'/>',
+tri:'<polygon points="20,5 36,34 4,34" '+f+' '+st+'/>',
+trid:'<polygon points="4,6 36,6 20,35" '+f+' '+st+'/>',
+smile:'<circle cx="20" cy="20" r="15" '+f+' '+st+'/><circle cx="14.5" cy="16" r="2" fill="#203849"/><circle cx="25.5" cy="16" r="2" fill="#203849"/><path d="M12 24Q20 32 28 24" fill="none" stroke="#203849" stroke-width="2.4" stroke-linecap="round"/>'
+};
+return '<svg viewBox="0 0 40 40" width="'+size+'" height="'+size+'" aria-hidden="true" focusable="false">'+(b[k]||b.circle)+'</svg>'}
+
 function tally(n,h){h=h||34;if(!n)return '';const g=[];for(let i=0;i<Math.floor(n/5);i++)g.push(5);if(n%5)g.push(n%5);let x=6,o='';g.forEach(c=>{for(let k=0;k<Math.min(c,4);k++)o+=`<line x1="${x+k*8}" y1="4" x2="${x+k*8}" y2="${h-4}"/>`;if(c===5)o+=`<line x1="${x-4}" y1="${h-7}" x2="${x+28}" y2="7"/>`;x+=c===5?44:c*8+10});
 return `<svg viewBox="0 0 ${x} ${h}" style="width:${Math.min(x*2.4,150)}px;max-width:100%;height:auto" stroke="${INK}" stroke-width="3.2" stroke-linecap="round" aria-label="چوب‌خط">${o}</svg>`}
 
 /* ---------- شخصیت‌ها (طراحی اورجینال) ---------- */
-const girl=()=>`<img class="grab-character grab-child" src="https://grab3d.com/m/2d/character-sprites/walk/child-walk-se.webp" alt="" draggable="false" loading="eager">`;
-const squirrel=()=>`<img class="grab-character grab-witch" src="https://grab3d.com/m/2d/character-sprites/walk/witch-walk-se.webp" alt="" draggable="false" loading="eager">`;
+const girl=()=>'<svg class="custom-mascot mascot-orbit" viewBox="0 0 220 190" role="img" aria-label="شخصیت هندسی"><defs><linearGradient id="orbA" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f2c65d"/><stop offset="1" stop-color="#e36b4e"/></linearGradient></defs><ellipse cx="110" cy="166" rx="68" ry="12" fill="#142d3b" opacity=".12"/><path d="M54 120Q28 78 59 42Q90 8 132 30Q177 52 162 106L145 151H70Z" fill="#f2c65d" stroke="#203849" stroke-width="5"/><path d="M58 67 43 23 87 42M137 38 178 17 166 69" fill="#e36b4e" stroke="#203849" stroke-width="5" stroke-linejoin="round"/><circle cx="88" cy="91" r="7" fill="#203849"/><circle cx="132" cy="91" r="7" fill="#203849"/><path d="M93 116Q110 130 127 116" fill="none" stroke="#203849" stroke-width="5" stroke-linecap="round"/><path d="M81 148 72 169M139 148 149 169" stroke="#203849" stroke-width="7" stroke-linecap="round"/><circle cx="181" cy="104" r="14" fill="#6fa5a0" stroke="#203849" stroke-width="4"/><path d="M181 81V127M158 104H204" stroke="#fff9e9" stroke-width="4"/></svg>';
+const squirrel=()=>'<svg class="custom-mascot mascot-orbit" viewBox="0 0 220 190" role="img" aria-label="شخصیت هندسی دوم"><ellipse cx="110" cy="166" rx="68" ry="12" fill="#142d3b" opacity=".12"/><path d="M142 128Q190 121 183 75Q177 37 144 54Q125 64 144 82Q160 96 151 107" fill="none" stroke="#6fa5a0" stroke-width="23" stroke-linecap="round"/><path d="M59 128Q40 93 57 59Q74 25 111 32Q153 37 161 78Q168 116 139 145L75 150Z" fill="#6fa5a0" stroke="#203849" stroke-width="5"/><path d="M66 58 54 20 94 43M132 39 166 18 156 68" fill="#e36b4e" stroke="#203849" stroke-width="5" stroke-linejoin="round"/><circle cx="91" cy="89" r="7" fill="#203849"/><circle cx="132" cy="89" r="7" fill="#203849"/><path d="M98 113Q111 121 124 113" fill="none" stroke="#203849" stroke-width="5" stroke-linecap="round"/><path d="M83 146 75 168M139 143 148 165" stroke="#203849" stroke-width="7" stroke-linecap="round"/><path d="M183 30 190 44 206 46 194 57 197 73 183 65 169 73 172 57 160 46 176 44Z" fill="#f2c65d" stroke="#203849" stroke-width="3"/></svg>';
 
 /* ---------- پس‌زمینه ---------- */
 // Decorative character art is supplied by Grab3D; question diagrams remain vector-accurate.
@@ -454,7 +590,7 @@ $('#gA').innerHTML=girl();$('#gB').innerHTML=squirrel();
 /* ================= سؤال‌ها ================= */
 const Q=[];
 /* ۱ */
-Q.push({say:'شکل‌ها را بشمار؛ به همان تعداد خانه‌ی روبه‌رو را رنگ کن.',init:()=>({rows:[0,1,2,3,4].map(()=>Array(6).fill(0)),seen:[]}),
+Q.push({say:'تعداد هر شکل را پیدا کن و خانه‌های هم‌شمار را پر کن.',init:()=>({rows:[0,1,2,3,4].map(()=>Array(6).fill(0)),seen:[]}),
 render(b,s){const kinds=['smile','half','moon','star','circle'],fl={circle:'#7cc4ff',smile:'#ffd23f',star:'#ff8fc3',moon:'#c9b6ff',half:'#5fd6c4'};
 const pos=[['circle',20,25],['smile',75,25],['star',155,28],['moon',250,28],['moon',140,70],['star',75,80],['smile',195,90],['half',75,130],['star',140,130],['star',235,130],['smile',20,175],['moon',95,180],['moon',195,175],['circle',265,180]];
 b.innerHTML=`<style>.q1{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:center}@media(max-width:620px){.q1{grid-template-columns:1fr}}.field{position:relative;aspect-ratio:310/235;background:#fffbe9;border:4px solid #ffe28a;border-radius:24px}.it{position:absolute;border:0;background:none;padding:0;width:14%;line-height:0}.it svg{width:100%;height:auto}.it.seen{opacity:.45}.it.seen::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;font-size:1.6rem;font-weight:900;color:#139a6a;line-height:1}.chart{background:#f7f4ff;border-radius:24px;padding:10px;border:4px solid #e3dcff}.crow{display:flex;align-items:center;gap:6px;margin:6px 0}.cico{flex:0 0 42px;line-height:0}.cc{flex:1;aspect-ratio:1;max-width:46px;border-radius:10px;border:3px solid var(--ink);background:#fff;padding:0}.cc.on{background:var(--pink)}</style>
@@ -464,7 +600,7 @@ b.onclick=e=>{const it=e.target.closest('.it');if(it){const i=+it.dataset.i,k=s.
 check(s){const want=[3,1,4,4,2];return s.rows.every((r,i)=>r.reduce((a,b)=>a+b,0)===want[i])}});
 /* ۲ */
 const SOL=[[1,4,6,3,2,5],[2,5,3,1,4,6],[6,1,2,5,3,4],[5,3,4,2,6,1],[3,6,1,4,5,2],[4,2,5,6,1,3]],BL=[[0,1],[1,3],[2,4],[3,5],[4,0],[5,1]];
-Q.push({say:'خانه‌های خالی را با عددهای درست پر کن.',init:()=>({v:SOL.map(r=>r.map(()=>0))}),
+Q.push({say:'عددهای گمشده را در جای درست قرار بده.',init:()=>({v:SOL.map(r=>r.map(()=>0))}),
 render(b,s){const isB=(r,c)=>BL.some(x=>x[0]===r&&x[1]===c);
 b.innerHTML=`<style>.sq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:380px;margin:0 auto;direction:ltr}.sq div,.sq button{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;font-size:clamp(1.4rem,7vw,2.1rem);font-weight:900}.sq div{background:#eef6ff;border:3px solid #bcd9ff}.sq button{background:#fff;border:4px dashed #ff9ac8;color:var(--pinkd);padding:0}.sq button.f{border-style:solid;background:#ffeaf5}.sqn{text-align:center;margin-top:10px;font-weight:700}</style>
 <div class="sq">${SOL.map((row,r)=>row.map((v,c)=>isB(r,c)?`<button data-r="${r}" data-c="${c}" class="${s.v[r][c]?'f':''}" aria-label="خانه خالی">${s.v[r][c]?fa(s.v[r][c]):''}</button>`:`<div>${fa(v)}</div>`).join('')).join('')}</div><p class="sqn">در هر ردیف و ستون، عددهای ۱ تا ۶ را فقط یک‌بار بنویس.</p>`;
@@ -472,7 +608,7 @@ b.onclick=e=>{const x=e.target.closest('button');if(!x)return;const r=+x.dataset
 check(s){return BL.every(([r,c])=>s.v[r][c]===SOL[r][c])}});
 /* ۳ */
 const COL={y:'#ffd23f',r:'#ff5a6e',b:'#4aa8ff'},K3=[['circle','circle','circle','tri','tri','circle','circle'],['square','tri','tri','circle','square','tri','tri']],WANT3={circle:'y',tri:'r',square:'b'};
-Q.push({say:'شکل‌ها را با رنگ درست رنگ کن؛ بعد هر دو الگوی عددی را کامل کن.',init:()=>({c:Array(14).fill(''),tool:'',a:[0,0,0],b:[0,0,0]}),
+Q.push({say:'شکل‌ها را طبق دسته‌بندی رنگ کن و دنباله‌های عددی را ادامه بده.',init:()=>({c:Array(14).fill(''),tool:'',a:[0,0,0],b:[0,0,0]}),
 render(b,s){const sl=(k,j,v)=>`<button class="slot${v?' fill':''}" data-k="${k}" data-j="${j}">${v?fa(v):''}</button>`;
 b.innerHTML=`<style>.srow{display:flex;gap:4px;justify-content:center;margin:6px 0;direction:ltr;flex-wrap:nowrap}.srow button.sh{border:0;background:none;padding:0;flex:1;max-width:58px;line-height:0}.srow svg{width:100%;height:auto}.seq{display:flex;align-items:center;justify-content:center;gap:5px;margin:10px 0;direction:ltr;flex-wrap:wrap;font-size:1.25rem;font-weight:900}</style>
 <div class="pal">${[['y','بدون گوشه'],['r','سه‌گوشه'],['b','چهارگوشه']].map(([k,t])=>`<button class="pb${s.tool===k?' on':''}" data-t="${k}"><span class="sw" style="background:${COL[k]}"></span>${t}</button>`).join('')}</div>
@@ -483,7 +619,7 @@ b.onclick=e=>{const t=e.target.closest('[data-t]');if(t){s.tool=t.dataset.t;fx('
 check(s){return K3.flat().every((k,i)=>s.c[i]===WANT3[k])&&same(s.a,[5,1,3])&&same(s.b,[6,2,4])}});
 /* ۴ */
 const G4=[{v:[2,3,4,5],t:'num'},{v:[3,4,5,6],t:'tal'}],GI=2;
-Q.push({say:'عدد هر خانه را بنویس و به همان تعداد چوب‌خط بکش.',init:()=>({v:2,h:G4.map((g,gi)=>g.v.map((x,i)=>gi===0&&i===GI?x:0)),t:G4.map((g,gi)=>g.v.map((x,i)=>gi===1&&i===GI?x:0))}),
+Q.push({say:'برای هر گروه، عدد و نشانه‌های شمارش را ثبت کن.',init:()=>({v:2,h:G4.map((g,gi)=>g.v.map((x,i)=>gi===0&&i===GI?x:0)),t:G4.map((g,gi)=>g.v.map((x,i)=>gi===1&&i===GI?x:0))}),
 render(b,s){const hx=`<svg viewBox="0 0 100 94" width="100%" style="position:absolute;inset:0;height:100%"><polygon points="25,4 75,4 97,47 75,90 25,90 3,47" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></svg>`;
 b.innerHTML=`<style>.hg{direction:ltr;display:flex;gap:6px;justify-content:center;margin:12px 0 4px}.hx{position:relative;flex:1;max-width:98px;aspect-ratio:100/94;display:flex;flex-direction:column}.hx>div{position:relative;flex:1;display:grid;place-items:center;cursor:pointer;min-height:0}.hx .hn{font-size:1.45rem;font-weight:900;color:var(--purpled);margin:12% 22% 0}.hx .ht{margin:0 18% 14%;border-top:2px dashed #d9d0ff}.hx .ht svg{width:auto!important;height:78%;max-width:100%}.hx .lk{background:#fff4c4;border-radius:10px;cursor:default}.hx .fl{background:#efe9ff;border-radius:10px}.hx .em{background:#faf8ff;border-radius:10px;outline:2px dashed #cfc2ff;outline-offset:-2px}.rr{display:block;margin:2px auto 10px}.lg4{text-align:center;font-weight:700;margin:6px 0 0;font-size:.95rem}</style>
 ${G4.map((g,gi)=>`<div class="hg">${g.v.map((x,i)=>{const nl=gi===0&&i===GI,tl=gi===1&&i===GI,nv=s.h[gi][i],tv=s.t[gi][i];return `<div class="hx">${hx}<div class="hn ${nl?'lk':nv?'fl':'em'}" data-g="${gi}" data-i="${i}" data-k="n" aria-label="عدد">${nv?fa(nv):''}</div><div class="ht ${tl?'lk':tv?'fl':'em'}" data-g="${gi}" data-i="${i}" data-k="t" aria-label="چوب‌خط">${tally(tv,24)}</div></div>`}).join('')}</div><button class="btn sm rr" data-r="${gi}">↺ پاک کردن چوب‌خط‌ها</button>`).join('')}
@@ -494,7 +630,7 @@ if(x.dataset.k==='n'){pad([0,1,2,3,4,5,6,7,8,9],v=>{s.h[g][i]=v;save();this.rend
 check(s){return G4.every((g,gi)=>g.v.every((x,i)=>s.h[gi][i]===x&&s.t[gi][i]===x))}});
 /* ۵ */
 const B5=[3,1,2];
-Q.push({say:'به هر گروه ۲ دایره اضافه کن؛ سپس تعداد کل را با چوب‌خط نشان بده.',init:()=>({a:B5.map(()=>[0,0,0,0]),t:[0,0,0]}),
+Q.push({say:'به هر دسته دو دایره بیفزا و تعداد نهایی را با خط‌های شمارش نشان بده.',init:()=>({a:B5.map(()=>[0,0,0,0]),t:[0,0,0]}),
 render(b,s){b.innerHTML=`<style>.g5{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.g5 .bx{border:4px solid var(--ink);border-radius:14px;min-height:130px;padding:6px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;justify-content:center;background:#fffbe9}.g5 .gh{width:34px;height:34px;border:3px dashed #c3b6f5;border-radius:50%;background:none;padding:0}.g5 .gh.on{border:0;background:none;line-height:0}.tb{margin:8px auto 0;width:62%;min-height:62px;border:4px solid var(--ink);border-radius:12px;display:grid;place-items:center;background:#fff;padding:2px;width:60%}.rs{display:block;margin:6px auto 0}</style>
 <div class="g5">${B5.map((n,gi)=>`<div><div class="bx">${Array.from({length:n},()=>shp('circle','#7cc4ff',34)).join('')}${s.a[gi].map((v,j)=>`<button class="gh${v?' on':''}" data-g="${gi}" data-j="${j}" aria-label="افزودن شکل">${v?shp('circle','#ff8fc3',34):''}</button>`).join('')}</div><button class="tb" data-g="${gi}" aria-label="چوب‌خط">${tally(s.t[gi],36)}</button><button class="btn sm rs" data-r="${gi}" aria-label="پاک کردن چوب‌خط">↺ پاک</button></div>`).join('')}</div>
 <p style="text-align:center;font-weight:700">جای خالی‌ها را لمس کن تا دایره اضافه شود؛ برای هر دایره، یک چوب‌خط بکش.</p>`;
@@ -502,7 +638,7 @@ b.onclick=e=>{const g=e.target.closest('.gh'),t=e.target.closest('.tb'),r=e.targ
 check(s){return B5.every((n,gi)=>s.a[gi].reduce((x,y)=>x+y,0)===2&&s.t[gi]===n+2)}});
 /* ۶ */
 const SH6=[{n:'tri',p:[[50,10],[92,88],[8,88]]},{n:'house',p:[[20,40],[50,10],[80,40],[80,90],[20,90]]},{n:'rect',p:[[5,34],[95,34],[95,66],[5,66]]},{n:'hex',p:[[28,14],[72,14],[96,50],[72,86],[28,86],[4,50]]},{n:'sq',p:[[20,20],[80,20],[80,80],[20,80]]},{n:'circle',p:[]},{n:'par',p:[[35,25],[95,25],[65,75],[5,75]]}];
-Q.push({say:'همه‌ی گوشه‌ها را قرمز و همه‌ی ضلع‌ها را آبی کن.',init:()=>({tool:'r',c:SH6.map(x=>x.p.map(()=>0)),s:SH6.map(x=>x.p.map(()=>0))}),
+Q.push({say:'رأس‌ها را با رنگ گرم و ضلع‌ها را با رنگ سرد مشخص کن.',init:()=>({tool:'r',c:SH6.map(x=>x.p.map(()=>0)),s:SH6.map(x=>x.p.map(()=>0))}),
 render(b,s){const svg=(sh,i)=>{if(!sh.p.length)return `<svg viewBox="-8 -8 116 116" class="s6" data-circ="1"><circle cx="50" cy="50" r="38" fill="#fff" stroke="${INK}" stroke-width="4"/></svg>`;const n=sh.p.length,P=sh.p.map(q=>q.join(',')).join(' ');let o=`<polygon points="${P}" fill="#fff" stroke="none"/>`;
 for(let j=0;j<n;j++){const a=sh.p[j],c=sh.p[(j+1)%n];o+=`<line x1="${a[0]}" y1="${a[1]}" x2="${c[0]}" y2="${c[1]}" stroke="${s.s[i][j]?'#2f7df6':INK}" stroke-width="${s.s[i][j]?9:4}" stroke-linecap="round"/><line data-i="${i}" data-sd="${j}" x1="${a[0]}" y1="${a[1]}" x2="${c[0]}" y2="${c[1]}" stroke="transparent" stroke-width="22" stroke-linecap="round" style="cursor:pointer"/>`}
 sh.p.forEach((q,j)=>{o+=`<circle data-i="${i}" data-cr="${j}" cx="${q[0]}" cy="${q[1]}" r="9" fill="${s.c[i][j]?'#ff3d57':'#fff'}" stroke="#ff3d57" stroke-width="3" ${s.c[i][j]?'':'stroke-dasharray="4 3"'} style="cursor:pointer"/>`});return `<svg viewBox="-8 -8 116 116" class="s6">${o}</svg>`};
@@ -517,7 +653,7 @@ else if(e.target.closest('[data-circ]')){toast('دایره گوشه و میله 
 check(s){return s.c.every(r=>r.every(Boolean))&&s.s.every(r=>r.every(Boolean))}});
 /* ۷ */
 const T7=[3,5,2,4],L7=[['n'],['s'],['t'],['s']];
-Q.push({say:'برای هر مداد، عدد، شکل و چوب‌خطِ هم‌شمار را کامل کن.',init:()=>({p:[{n:3,s:0,t:0},{n:0,s:5,t:0},{n:0,s:0,t:2},{n:0,s:4,t:0}]}),
+Q.push({say:'هر مداد را به عدد، مجموعه و شمارش متناظر وصل کن.',init:()=>({p:[{n:3,s:0,t:0},{n:0,s:5,t:0},{n:0,s:0,t:2},{n:0,s:4,t:0}]}),
 render(b,s){b.innerHTML=`<style>.pr{display:flex;gap:6px;justify-content:space-around;direction:ltr;align-items:flex-start}.pc{width:23%;max-width:96px;text-align:center}.pn{width:100%;height:46px;border:3px solid var(--ink);border-radius:12px 12px 4px 4px;background:#ffb3d6;font-size:1.6rem;font-weight:900;padding:0;color:var(--ink)}.pn.lock{background:#fff4c4}.pbd{border:3px solid var(--ink);border-top:0;background:#fff;min-height:150px;display:flex;flex-wrap:wrap;gap:3px;padding:6px 3px;align-content:flex-start;justify-content:center;cursor:pointer;background-image:repeating-linear-gradient(90deg,#fff 0 24%,#fff3a6 24% 26%)}.pbd.lock{cursor:default}.ptp{height:62px;background:#f6d9a8;clip-path:polygon(0 0,100% 0,50% 100%);display:grid;place-items:start center;padding-top:4px;cursor:pointer;border:0;width:100%}.ptp.lock{cursor:default}.ptp svg{max-width:62%}.pcs{display:flex;justify-content:center;margin-top:2px}</style>
 <div class="pr">${s.p.map((p,i)=>{const L=L7[i][0];return `<div class="pc"><button class="pn${L==='n'?' lock':''}" data-i="${i}" data-a="n">${p.n?fa(p.n):''}</button><div class="pbd${L==='s'?' lock':''}" data-i="${i}" data-a="s">${Array.from({length:p.s},()=>shp('circle','#7cc4ff',26)).join('')}</div><button class="ptp${L==='t'?' lock':''}" data-i="${i}" data-a="t" aria-label="چوب‌خط">${tally(p.t,30)}</button><button class="btn sm pcs" data-i="${i}" data-a="r" aria-label="پاک کردن">↺</button></div>`}).join('')}</div>
 <p style="text-align:center;font-weight:700;margin-top:14px">عدد، شکل‌ها و چوب‌خط هر مداد باید با هم برابر باشند.</p>`;
@@ -530,7 +666,7 @@ fx('pop');save();this.render(b,s)}},
 check(s){return s.p.every((p,i)=>p.n===T7[i]&&p.s===T7[i]&&p.t===T7[i])}});
 /* ۸ */
 const RS=['','circle','tri'],CS=['','trid','square','circle'],BC=['1,2','1,3','2,1','2,2','2,3'];
-Q.push({say:'خانه‌های خالی را مثل نمونه با دو شکل کامل کن.',init:()=>({tool:'circle',c:{'1,2':[],'1,3':[],'2,1':[],'2,2':[],'2,3':[]}}),
+Q.push({say:'الگوی جدول را با توجه به نمونه‌ها تکمیل کن.',init:()=>({tool:'circle',c:{'1,2':[],'1,3':[],'2,1':[],'2,2':[],'2,3':[]}}),
 render(b,s){const cell=(r,c)=>{if(r===0&&c===0)return `<div class="c8 hd"><svg viewBox="0 0 40 40" width="42" height="42"><path d="M8 30Q8 10 26 10" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><polygon points="22,2 34,10 22,18" fill="${INK}"/></svg></div>`;
 if(r===0)return `<div class="c8 hd">${shp(CS[c],'#fff',40)}</div>`;if(c===0)return `<div class="c8 hd">${shp(RS[r],'#fff',40)}</div>`;
 if(r===1&&c===1)return `<div class="c8 gv">${shp('circle','#fff',30)}${shp('trid','#fff',30)}</div>`;
@@ -544,7 +680,7 @@ check(s){return BC.every(k=>{const[r,c]=k.split(',').map(Number);return same([..
 /* ۹ */
 const F9=[['0003','0031','0311','3111'],['0001','0001','0011','0111'],['0000','0013','0111','1111'],['0000','0045','0111','0111']],MIR={0:0,1:1,2:3,3:2,4:5,5:4};
 const poly=(t,z)=>({1:`0,0 ${z},0 ${z},${z} 0,${z}`,2:`0,0 0,${z} ${z},${z}`,3:`${z},0 ${z},${z} 0,${z}`,4:`0,0 ${z},0 0,${z}`,5:`0,0 ${z},0 ${z},${z}`}[t]);
-Q.push({say:'نیمه‌ی سمت راست را قرینه‌ی نیمه‌ی سمت چپ بکش.',init:()=>({tool:1,g:F9.map(()=>[0,1,2,3].map(()=>[0,0,0,0]))}),
+Q.push({say:'نیمه‌ی ناتمام را با رعایت تقارن کامل کن.',init:()=>({tool:1,g:F9.map(()=>[0,1,2,3].map(()=>[0,0,0,0]))}),
 render(b,s){const Z=34,fig=fi=>{let o='';for(let i=0;i<=8;i++)o+=`<line x1="${i*Z}" y1="0" x2="${i*Z}" y2="${4*Z}" stroke="#d6dcf0"/>`;for(let j=0;j<=4;j++)o+=`<line x1="0" y1="${j*Z}" x2="${8*Z}" y2="${j*Z}" stroke="#d6dcf0"/>`;
 F9[fi].forEach((row,r)=>[...row].forEach((ch,c)=>{if(+ch)o+=`<polygon transform="translate(${c*Z},${r*Z})" points="${poly(+ch,Z)}" fill="#4a7fd4" stroke="#2f5fb0" stroke-width="1.5"/>`}));
 s.g[fi].forEach((row,r)=>row.forEach((t,j)=>{if(t)o+=`<polygon transform="translate(${(4+j)*Z},${r*Z})" points="${poly(t,Z)}" fill="#ff7ab8" stroke="#d93d84" stroke-width="1.5"/>`;o+=`<rect data-f="${fi}" data-r="${r}" data-j="${j}" x="${(4+j)*Z}" y="${r*Z}" width="${Z}" height="${Z}" fill="transparent" style="cursor:pointer"/>`}));
@@ -573,7 +709,7 @@ host.innerHTML=`<svg viewBox="${-pd} ${-pd} ${W+2*pd} ${H+2*pd}" style="width:10
 host.onclick=e=>{const sv=host.querySelector('svg'),r=sv.getBoundingClientRect(),sc=(W+2*pd)/r.width,x=Math.min(o.cols,Math.max(0,Math.round(((e.clientX-r.left)*sc-pd)/S))),y=Math.min(o.rows,Math.max(0,Math.round(((e.clientY-r.top)*sc-pd)/S)));fx('tap');
 if(!sel){sel=[x,y]}else{const dx=x-sel[0],dy=y-sel[1];if((dx||dy)&&(dx===0||dy===0||Math.abs(dx)===Math.abs(dy))){o.draws.push(pathSegs([sel,[x,y]]));sel=null;o.onChange()}else sel=[x,y]}draw()};
 draw();return{undo(){o.draws.pop();sel=null;draw();o.onChange()},clear(){o.draws.length=0;sel=null;draw();o.onChange()}}}
-Q.push({say:'مسیر هر الگو را تا انتها ادامه بده.',init:()=>({m:[]}),
+Q.push({say:'خطوط الگو را تا نقطه‌ی پایانی ادامه بده.',init:()=>({m:[]}),
 render(b,s){b.innerHTML=`<style>.q10{max-width:560px;margin:0 auto}.lt{display:flex;gap:8px;justify-content:center;margin:10px 0}</style>
 <div class="q10"><div id="g0"></div><div class="lt"><button class="btn sm" data-u="m">↶ برگردان</button><button class="btn sm pink" data-c="m">🗑 پاک</button></div></div>
 <p style="text-align:center;font-weight:700;margin:0">یک نقطه را لمس کن و بعد نقطه‌ی بعدی را. خط بین آن‌ها کشیده می‌شود (صاف یا مایل). فقط یک بار الگو را ادامه بده: روی خط‌های نقطه‌چین صورتی بکش ✏️</p>`;
@@ -596,13 +732,9 @@ const full=()=>((S.name||'')+' '+(S.fam||'')).trim();
 function buildPath(){$('#path').innerHTML=Q.map((_,i)=>{const r=S.res[i];return `<button data-i="${i}" class="${i===cur?'cur':''} ${r.ok?'got':r.done?'lost':''}" aria-label="سؤال ${fa(i+1)}">${fa(i+1)}</button>`}).join('')}
 function show(i){cur=i;S.cur=i;const q=Q[i],r=S.res[i];$('#qn').textContent=fa(i+1);$('#qt').textContent=q.say;$('#av').innerHTML=i%2?squirrel():girl();$('#msg').textContent='';$('#msg').className='msg';
 const bx=$('#qbox');bx.onclick=null;bx.innerHTML='';q.render(bx,S.st[i]);
-const q3d=['star','gift','cloud','pencil','plus','grid','pencil','calendar','heart','rocket'][i];
-const q3dPack=['ui-basics-1','ui-basics-1','ui-basics-1','ui-basics-2','ui-basics-1','ui-basics-2','ui-basics-2','ui-basics-1','ui-basics-1','ui-basics-1'][i];
-const q3dSrc='https://grab3d.com/m/3d-icons/'+q3dPack+'/icons/'+q3d+'.webp';
-bx.insertAdjacentHTML('beforeend','<img class="q3d-art" src="'+q3dSrc+'" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">');
-bx.style.setProperty('--q3d-tint',['#fff0c8','#f4eaff','#e4f8f3','#e5efff','#fff0e8','#e7f8f7','#fff2d8','#edf0ff','#ffe8ef','#e7f6ff'][i]);
+bx.dataset.exercise='exercise-'+(i+1);bx.style.setProperty('--q3d-tint',['#f5e8ca','#e5efeb','#f6e2d9','#e4e9f4','#f2e8c9','#e2eeea','#f5e5db','#e8e8f0','#e6eee0','#f4e8d2'][i]);
 $('#stage').classList.toggle('locked',r.done);buildPath();upd();save();window.scrollTo({top:0})}
-function upd(){const r=S.res[cur];$('#prev').disabled=cur===0;$('#chk').classList.toggle('hid',r.done);$('#next').textContent=cur===N-1?'پایان 🎉':'گام بعد';$('#next').classList.toggle('pink',true)}
+function upd(){const r=S.res[cur];$('#prev').disabled=cur===0;$('#chk').classList.toggle('hid',r.done);$('#next').textContent=cur===N-1?'پایان 🎉':'بعدی';$('#next').classList.toggle('pink',true)}
 function doCheck(){const r=S.res[cur];if(r.done)return;A.init();r.tries++;const ok=Q[cur].check(S.st[cur]),m=$('#msg');
 if(ok){r.done=r.ok=true;fx('ok');confetti();m.className='msg good';m.textContent=rnd(['پاسخ درست است؛ ادامه بده','درست انجام شد','با دقت حل کردی'])}
 else if(r.tries===1){fx('no');m.className='msg bad';m.textContent=rnd(['یک بار دیگر راه‌حل را بررسی کن','هنوز درست نیست؛ دوباره تلاش کن']);$('#stage').classList.add('shake');setTimeout(()=>$('#stage').classList.remove('shake'),500)}
@@ -611,14 +743,14 @@ $('#stage').classList.toggle('locked',r.done);buildPath();upd();save()}
 function stars(){return S.res.filter(r=>r.ok).length}
 const hash=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36).toUpperCase().slice(0,5)};
 const vcode=()=>'PD-'+hash(full()+S.res.map(r=>r.ok?1:0).join('')+(S.t1||0));
-function report(){const d=new Date().toLocaleDateString('fa-IR-u-ca-persian');return `کارگاه عددها ریاضی — دبستان دوره اول دخترانه رستگاران کامیاران\nنام: ${full()}\nتاریخ: ${d}\nستاره‌ها: ${fa(stars())} از ${fa(N)}\nسؤال‌ها: ${S.res.map((r,i)=>fa(i+1)+(r.ok?'✓':r.tries?'✗':'–')).join('  ')}\nکد تأیید: ${vcode()}`}
+function report(){const d=new Date().toLocaleDateString('fa-IR-u-ca-persian');return `آزمایشگاه عدد و شکل ریاضی — دبستان دوره اول دخترانه رستگاران کامیاران\nنام: ${full()}\nتاریخ: ${d}\nستاره‌ها: ${fa(stars())} از ${fa(N)}\nسؤال‌ها: ${S.res.map((r,i)=>fa(i+1)+(r.ok?'✓':r.tries?'✗':'–')).join('  ')}\nکد تأیید: ${vcode()}`}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('کپی شد ✅')}catch(e){toast('کپی نشد؛ متن را با دست انتخاب کن')}}
 function finish(){S.fin=true;S.t1=Date.now();save();const att=JSON.parse(localStorage.getItem(KEYR)||'[]');att.push({n:full(),d:new Date().toLocaleDateString('fa-IR-u-ca-persian'),s:stars(),r:S.res.map(r=>r.ok?1:r.tries?0:-1)});try{localStorage.setItem(KEYR,JSON.stringify(att))}catch(e){}
 const n=stars(),msg=n>=9?'شگفت‌انگیز! تو یک نابغه‌ی ریاضی هستی! 🏆':n>=6?'آفرین! عالی کار کردی! 🌟':n>=3?'خیلی خوب تلاش کردی، با کمی تمرین بهتر هم می‌شی! 💪':'تو شجاع بودی! دوباره تمرین می‌کنیم، قول می‌دم بهتر بشه! 🌈';
-const row=Array.from({length:N},(_,i)=>`<span style="font-size:1.7rem;${S.res[i].ok?'':'filter:grayscale(1);opacity:.35'}">⭐</span>`).join('');
-$('#endCard').innerHTML=`<h2 class="big">${n>=6?'🎉 تبریک! 🎉':'آزمون تمام شد'}</h2><div style="display:flex;justify-content:center;gap:6px;align-items:flex-end"><div style="width:90px">${girl()}</div><div style="width:100px">${squirrel()}</div></div><div>${row}</div><p style="font-weight:900;font-size:1.25rem;margin:8px 0">${fa(n)} ستاره از ${fa(N)}</p><p style="font-weight:700">${msg}</p>
-<div class="cert"><svg viewBox="0 0 600 400" role="img" aria-label="گواهی"><rect x="8" y="8" width="584" height="384" rx="28" fill="#fffdf2" stroke="#ffb703" stroke-width="8"/><rect x="24" y="24" width="552" height="352" rx="20" fill="none" stroke="#ff5fa2" stroke-width="3" stroke-dasharray="10 8"/><text x="300" y="82" text-anchor="middle" font-family="Lalezar,Vazirmatn" font-size="38" fill="#7c5cff">گواهی تلاش ریاضی</text><text x="300" y="128" text-anchor="middle" font-family="Vazirmatn" font-size="18" font-weight="700" fill="#3b2f63">کارگاه عددها ریاضی پایه اول</text><text x="300" y="196" text-anchor="middle" font-family="Lalezar,Vazirmatn" font-size="44" fill="#ff5fa2">${full().replace(/[<>&]/g,'')}</text><text x="300" y="242" text-anchor="middle" font-family="Vazirmatn" font-size="20" font-weight="700" fill="#3b2f63">${fa(n)} ستاره از ${fa(N)} ستاره گرفت</text><text x="300" y="300" text-anchor="middle" font-family="Vazirmatn" font-size="16" fill="#3b2f63">دبستان دوره اول دخترانه رستگاران کامیاران</text><text x="300" y="334" text-anchor="middle" font-family="Vazirmatn" font-size="14" fill="#7c5cff">${new Date().toLocaleDateString('fa-IR-u-ca-persian')}</text><polygon points="70,250 80,276 108,278 86,296 94,322 70,306 46,322 54,296 32,278 60,276" fill="#ffcc33" stroke="#3b2f63" stroke-width="3"/><polygon points="530,250 540,276 568,278 546,296 554,322 530,306 506,322 514,296 492,278 520,276" fill="#ffcc33" stroke="#3b2f63" stroke-width="3"/></svg></div>
-<div class="rep" id="rep">${report()}</div><div class="btns"><button class="btn sun" id="shBtn">📸 گزارش کار من</button><button class="btn teal" id="cpBtn">📋 کپی گزارش برای معلم</button><button class="btn pink" id="againBtn">🔁 شروع تازه</button></div><p style="font-size:.9rem;margin-top:16px">🎨 معلم: بهار احمدی</p>`;
+const row=Array.from({length:N},(_,i)=>`<span style="font-size:1.7rem;${S.res[i].ok?'':'filter:grayscale(1);opacity:.35'}">نشان</span>`).join('');
+$('#endCard').innerHTML=`<h2 class="big">${n>=6?'پایان تمرین':'تمرین به پایان رسید'}</h2><div style="display:flex;justify-content:center;gap:6px;align-items:flex-end"><div style="width:90px">${girl()}</div><div style="width:100px">${squirrel()}</div></div><div>${row}</div><p style="font-weight:900;font-size:1.25rem;margin:8px 0">${fa(n)} ستاره از ${fa(N)}</p><p style="font-weight:700">${msg}</p>
+<div class="cert"><svg viewBox="0 0 600 400" role="img" aria-label="گواهی"><rect x="8" y="8" width="584" height="384" rx="28" fill="#fffdf2" stroke="#ffb703" stroke-width="8"/><rect x="24" y="24" width="552" height="352" rx="20" fill="none" stroke="#ff5fa2" stroke-width="3" stroke-dasharray="10 8"/><text x="300" y="82" text-anchor="middle" font-family="Lalezar,Vazirmatn" font-size="38" fill="#7c5cff">گواهی پشتکار</text><text x="300" y="128" text-anchor="middle" font-family="Vazirmatn" font-size="18" font-weight="700" fill="#3b2f63">آزمایشگاه عدد و شکل ریاضی پایه اول</text><text x="300" y="196" text-anchor="middle" font-family="Lalezar,Vazirmatn" font-size="44" fill="#ff5fa2">${full().replace(/[<>&]/g,'')}</text><text x="300" y="242" text-anchor="middle" font-family="Vazirmatn" font-size="20" font-weight="700" fill="#3b2f63">${fa(n)} ستاره از ${fa(N)} ستاره گرفت</text><text x="300" y="300" text-anchor="middle" font-family="Vazirmatn" font-size="16" fill="#3b2f63">دبستان دوره اول دخترانه رستگاران کامیاران</text><text x="300" y="334" text-anchor="middle" font-family="Vazirmatn" font-size="14" fill="#7c5cff">${new Date().toLocaleDateString('fa-IR-u-ca-persian')}</text><polygon points="70,250 80,276 108,278 86,296 94,322 70,306 46,322 54,296 32,278 60,276" fill="#ffcc33" stroke="#3b2f63" stroke-width="3"/><polygon points="530,250 540,276 568,278 546,296 554,322 530,306 506,322 514,296 492,278 520,276" fill="#ffcc33" stroke="#3b2f63" stroke-width="3"/></svg></div>
+<div class="rep" id="rep">${report()}</div><div class="btns"><button class="btn sun" id="shBtn">📸 نمایش گزارش</button><button class="btn teal" id="cpBtn">📋 ارسال گزارش به آموزگار</button><button class="btn pink" id="againBtn">🔁 شروع دوباره</button></div><p style="font-size:.9rem;margin-top:16px">🎨 معلم: بهار احمدی</p>`;
 go('sEnd');A.fx('win');confetti(60);$('#cpBtn').onclick=()=>copy($('#rep').textContent);$('#shBtn').onclick=showSheet;$('#againBtn').onclick=()=>{S=null;try{localStorage.removeItem(KEY)}catch(e){}go('sStart');$('#resBtn').classList.add('hid')}}
 
 
@@ -638,12 +770,12 @@ const originalQT=QT.slice(),originalSUM=SUM.slice();
 QT.splice(0,QT.length,...questionOrder.map(i=>originalQT[i]));
 SUM.splice(0,SUM.length,...questionOrder.map(i=>originalSUM[i]));
 function showSheet(){const n=stars(),t1=S.t1||Date.now(),dt=new Date(t1),mins=Math.max(1,Math.round((t1-S.t0)/60000));
-const rows=Q.map((q,i)=>{const r=S.res[i],cl=r.ok?'ok':r.tries?'bad':'no',tx=r.ok?(r.tries===1?'درست ⭐':'درست'):r.tries?'نادرست':'بی‌پاسخ';let sm='';try{sm=SUM[i](S.st[i])}catch(e){}
+const rows=Q.map((q,i)=>{const r=S.res[i],cl=r.ok?'ok':r.tries?'bad':'no',tx=r.ok?(r.tries===1?'درست نشان':'درست'):r.tries?'نادرست':'بی‌پاسخ';let sm='';try{sm=SUM[i](S.st[i])}catch(e){}
 return `<div class="pr1"><div class="no">${fa(i+1)}</div><div><div class="t">${QT[i]}</div><div class="a">${r.tries?sm:'—'}</div></div><div class="st ${cl}">${tx}</div></div>`}).join('');
 const esc=x=>String(x).replace(/[<>&]/g,'');
-$('#paper').innerHTML=`<div class="ph"><small>سازمان بین‌المللی مدارس رستگاران</small><h2>پاسخنامه‌ی کارگاه عددها ریاضی</h2><small>پایه اول • دبستان دوره اول دخترانه رستگاران کامیاران • ۱۴۰۵-۱۴۰۶</small></div>
+$('#paper').innerHTML=`<div class="ph"><small>سازمان بین‌المللی مدارس رستگاران</small><h2>پاسخنامه‌ی آزمایشگاه عدد و شکل ریاضی</h2><small>پایه اول • دبستان دوره اول دخترانه رستگاران کامیاران • ۱۴۰۵-۱۴۰۶</small></div>
 <div class="inf"><div><span>نام و نام خانوادگی</span><b>${esc(full())}</b></div><div><span>تاریخ</span><b>${dt.toLocaleDateString('fa-IR-u-ca-persian')}</b></div><div><span>ساعت پایان</span><b>${dt.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}</b></div><div><span>مدت آزمون</span><b>${fa(mins)} دقیقه</b></div></div>
-<div class="scr"><span style="font-size:2rem">⭐</span><span class="n">${fa(n)}</span><span>ستاره از ${fa(N)}</span></div>${rows}
+<div class="scr"><span style="font-size:2rem">نشان</span><span class="n">${fa(n)}</span><span>ستاره از ${fa(N)}</span></div>${rows}
 <div class="pf"><span>🎨 معلم: بهار احمدی</span><span>کد تأیید <span class="code">${vcode()}</span></span></div>`;
 go('sSheet');fx('pop')}
 $('#shBack').onclick=()=>go('sEnd');$('#shCp').onclick=()=>copy(report());
@@ -663,15 +795,15 @@ $('#mBtn').onclick=()=>{A.init();A.music=!A.music;$('#mBtn').classList.toggle('o
 $('#sBtn').onclick=()=>{A.init();A.sfx=!A.sfx;$('#sBtn').classList.toggle('off',!A.sfx);fx('tap')};
 if('speechSynthesis' in window)speechSynthesis.getVoices();
 
-/* میز معلم */
+/* بخش آموزگار */
 function tmOpen(html){$('#tmIn').innerHTML=html;$('#tm').classList.remove('hid')}
 $('#tm').onclick=e=>{if(e.target.id==='tm')$('#tm').classList.add('hid')};
 function tmList(){const a=JSON.parse(localStorage.getItem(KEYR)||'[]');
-tmOpen(`<h2 class="big" style="font-size:1.6rem">📊 نتایج ثبت‌شده در این دستگاه</h2><p style="font-size:.9rem">نتایج فقط در همین مرورگر ذخیره می‌شوند. برای جمع‌کردن نتایج همه‌ی بچه‌ها، دکمه‌ی «کپی گزارش» پایان آزمون را به معلم بفرستند.</p>
+tmOpen(`<h2 class="big" style="font-size:1.6rem">📊 سوابق ثبت‌شده در این مرورگر</h2><p style="font-size:.9rem">نتایج فقط در همین مرورگر ذخیره می‌شوند. برای جمع‌کردن نتایج همه‌ی بچه‌ها، دکمه‌ی «کپی گزارش» پایان آزمون را به معلم بفرستند.</p>
 ${a.length?`<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:center"><tr style="background:#efe9ff"><th>نام</th><th>تاریخ</th><th>ستاره</th><th>سؤال‌ها</th></tr>${a.map(x=>`<tr style="border-bottom:1px solid #eee"><td>${String(x.n).replace(/[<>&]/g,'')}</td><td>${x.d}</td><td>${fa(x.s)}</td><td dir="ltr">${x.r.map(v=>v===1?'✓':v===0?'✗':'–').join(' ')}</td></tr>`).join('')}</table></div>`:'<p>هنوز نتیجه‌ای ثبت نشده است.</p>'}
 <div class="btns"><button class="btn teal sm" id="tmCp">📋 کپی همه</button><button class="btn pink sm" id="tmClr">🗑 پاک کردن نتایج</button><button class="btn sm" id="tmX">بستن</button></div>`);
 $('#tmCp').onclick=()=>copy(a.map(x=>`${x.n} | ${x.d} | ${fa(x.s)} ستاره`).join('\n'));$('#tmClr').onclick=()=>{$('#tmClr').textContent='مطمئنی؟ دوباره بزن';$('#tmClr').onclick=()=>{try{localStorage.removeItem(KEYR)}catch(e){}tmList()}};$('#tmX').onclick=()=>$('#tm').classList.add('hid')}
-$('#tBtn').onclick=()=>{tmOpen(`<h2 class="big" style="font-size:1.6rem">🔒 میز معلم</h2><p>رمز را وارد کن:</p><input id="pin" type="password" inputmode="text" style="font:inherit;font-size:1.4rem;padding:10px 16px;border:4px solid #e3dcff;border-radius:18px;width:100%;text-align:center" autocomplete="off"><div class="btns"><button class="btn sm" id="pinOk">ورود</button><button class="btn pink sm" id="pinX">بستن</button></div>`);
+$('#tBtn').onclick=()=>{tmOpen(`<h2 class="big" style="font-size:1.6rem">🔒 بخش آموزگار</h2><p>رمز را وارد کن:</p><input id="pin" type="password" inputmode="text" style="font:inherit;font-size:1.4rem;padding:10px 16px;border:4px solid #e3dcff;border-radius:18px;width:100%;text-align:center" autocomplete="off"><div class="btns"><button class="btn sm" id="pinOk">ورود</button><button class="btn pink sm" id="pinX">بستن</button></div>`);
 $('#pinX').onclick=()=>$('#tm').classList.add('hid');$('#pinOk').onclick=async()=>{const bytes=new TextEncoder().encode($('#pin').value);const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(x=>x.toString(16).padStart(2,'0')).join('');if(digest===TEACHER_PIN)tmList();else{toast('رمز درست نیست');$('#pin').value=''}}};
 
 /* بازیابی آزمون نیمه‌تمام */
@@ -679,5 +811,60 @@ try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&o.
 })();
 </script>
 <script id="independent-copy">
-(()=>{const clean=()=>{document.querySelectorAll('.hero .chip').forEach(x=>{if(x.textContent!=='کارگاه تعاملی ریاضی')x.textContent='کارگاه تعاملی ریاضی'});document.querySelectorAll('#mBtn,#sBtn').forEach((b,i)=>{if(b.textContent!==(i?'صدا':'موسیقی'))b.textContent=i?'صدا':'موسیقی';b.title=i?'جلوه‌های صوتی':'موسیقی'});};clean();new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});})();</script></body>
+(()=>{const clean=()=>{document.querySelectorAll('.hero .chip').forEach(x=>{if(x.textContent!=='آزمایشگاه عدد و شکل')x.textContent='آزمایشگاه عدد و شکل'});document.querySelectorAll('#mBtn,#sBtn').forEach((b,i)=>{if(b.textContent!==(i?'صدا':'موسیقی'))b.textContent=i?'صدا':'موسیقی';b.title=i?'جلوه‌های صوتی':'موسیقی'});};clean();new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});})();</script>
+<script id="atelier-structure-v2">
+(()=>{
+const $=(s,r=document)=>r.querySelector(s);
+const svgArt='<svg viewBox="0 0 520 430" role="img" aria-label="ترکیب هندسی سه‌بعدی"><defs><linearGradient id="cubeTop" x1="0" x2="1"><stop stop-color="#f6d57b"/><stop offset="1" stop-color="#e9a94f"/></linearGradient><linearGradient id="cubeSide" x1="0" x2="1"><stop stop-color="#e36b4e"/><stop offset="1" stop-color="#b84e3b"/></linearGradient><linearGradient id="cubeFront" x1="0" x2="1"><stop stop-color="#7eb4a7"/><stop offset="1" stop-color="#4f8984"/></linearGradient></defs><circle cx="260" cy="210" r="168" fill="#d5e4d7"/><circle cx="260" cy="210" r="132" fill="none" stroke="#6fa5a0" stroke-width="2" stroke-dasharray="4 10"/><path d="M260 42 356 97 356 207 260 263 164 207 164 97Z" fill="#fffdf6" stroke="#203849" stroke-width="5"/><path d="M164 97 260 153 356 97 260 42Z" fill="url(#cubeTop)" stroke="#203849" stroke-width="5"/><path d="M164 97 260 153 260 263 164 207Z" fill="url(#cubeFront)" stroke="#203849" stroke-width="5"/><path d="M260 153 356 97 356 207 260 263Z" fill="url(#cubeSide)" stroke="#203849" stroke-width="5"/><path d="M260 153V263M164 97 260 42 356 97" fill="none" stroke="#203849" stroke-width="4"/><circle cx="108" cy="286" r="34" fill="#e36b4e" stroke="#203849" stroke-width="5"/><rect x="365" y="268" width="72" height="72" rx="8" fill="#f2c65d" stroke="#203849" stroke-width="5" transform="rotate(12 401 304)"/><path d="M92 93 111 43 130 93Z" fill="#6fa5a0" stroke="#203849" stroke-width="5"/><path d="M398 115h62M429 84v62" stroke="#203849" stroke-width="8" stroke-linecap="round"/><path d="M78 350Q260 398 442 350" fill="none" stroke="#6fa5a0" stroke-width="3" stroke-dasharray="7 9"/></svg>';
+const hero=document.querySelector('#sStart .hero');
+if(hero&&!hero.querySelector('.hero-copy')){
+ const copy=document.createElement('div');copy.className='hero-copy';
+ const visual=document.createElement('div');visual.className='hero-visual';visual.innerHTML=svgArt;
+ const logo=hero.querySelector('.logo');if(logo)logo.remove();
+ const chars=hero.querySelector('.chars');if(chars){const mount=document.createElement('div');mount.className='legacy-art-mount';mount.append(chars);hero.append(mount)}
+ const nodes=[...hero.children].filter(n=>!n.classList.contains('legacy-art-mount'));
+ nodes.forEach(n=>copy.append(n));
+ hero.append(copy,visual);
+ const label=hero.querySelector('.school');if(label)label.textContent='استودیوی کشف و تجربه';
+ const title=hero.querySelector('.h1');if(title)title.textContent='آزمایشگاه';
+ const subtitle=hero.querySelector('.h2');if(subtitle)subtitle.textContent='عدد و شکل';
+ const sub=hero.querySelector('.sub');if(sub)sub.textContent='ببین، مقایسه کن، رابطه‌ها را کشف کن.';
+ const chips=hero.querySelectorAll('.chip');if(chips.length)chips[0].textContent='۱۰ تمرین تعاملی';
+ const form=hero.querySelector('.form');if(form){const lab=form.querySelector('label');if(lab)lab.textContent='نام دانش‌آموز';const input=form.querySelector('input');if(input)input.placeholder='نام را اینجا بنویس';}
+ const help=copy.querySelector('p[style*="margin:6px"]');if(help)help.textContent='کنترل صدا در دسترس توست.';
+ const start=hero.querySelector('#goBtn');if(start)start.textContent='ورود به آزمایشگاه';
+ const resume=hero.querySelector('#resBtn');if(resume)resume.textContent='ادامه‌ی تمرین';
+ const teacher=hero.querySelector('#tBtn');if(teacher)teacher.textContent='بخش آموزگار';
+}
+const quiz=document.getElementById('sQuiz');
+if(quiz&&!quiz.querySelector('.mission-layout')){
+ const layout=document.createElement('div');layout.className='mission-layout';
+ const side=document.createElement('aside');side.className='mission-index';
+ const path=document.getElementById('path');if(path)side.append(path);
+ const main=document.createElement('div');main.className='mission-main';
+ ['.bar','#stage','#msg'].forEach(sel=>{const el=quiz.querySelector(sel);if(el)main.append(el)});
+ layout.append(side,main);
+ const nav=quiz.querySelector('.nav');quiz.insertBefore(layout,nav||null);
+ const title=quiz.querySelector('.bar .ttl');if(title)title.textContent='میز کار | عدد و شکل';
+ const music=document.getElementById('mBtn');if(music)music.textContent='موسیقی';
+ const sound=document.getElementById('sBtn');if(sound)sound.textContent='افکت';
+ const speak=document.getElementById('sayBtn');if(speak){speak.textContent='پخش متن';speak.setAttribute('aria-label','پخش متن سؤال')}
+ const check=document.getElementById('chk');if(check)check.textContent='بررسی پاسخ';
+ const prev=document.getElementById('prev');if(prev)prev.textContent='قبلی';
+ const next=document.getElementById('next');if(next)next.textContent='بعدی';
+}
+const sheet=document.querySelector('#sSheet .how');
+if(sheet)sheet.innerHTML='<b>گزارش تمرین آماده است.</b><ol><li>از صفحه تصویر بگیر تا نتیجه را نگه داری.</li><li>می‌توانی گزارش متنی را برای آموزگار بفرستی.</li></ol>';
+const stripEmoji=(text)=>text.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').replace(/[ \t]{2,}/g,' ').trim();
+const clean=()=>{
+ document.querySelectorAll('body *').forEach(el=>{
+  if(el.children.length===0&&el.textContent&&/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(el.textContent))el.textContent=stripEmoji(el.textContent);
+ });
+ document.querySelectorAll('img[src*="grab3d.com"]').forEach(img=>img.remove());
+};
+clean();
+new MutationObserver(()=>clean()).observe(document.body,{subtree:true,childList:true,characterData:true});
+})();
+</script>
+</body>
 </html>
