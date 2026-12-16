@@ -816,25 +816,28 @@ const PATTERNS15=[
  {level:'دشوار',title:'الگوی پانزدهم',p:[['B',null,null,null],[null,'R',null,'Y'],[null,null,'G',null]]}
 ];
 const PATTERN15_COLORS={R:'#f05262',G:'#38bd78',Y:'#ffd34e',B:'#439ee8',O:'#ff9a42'};
-Q.push({say:'سه الگو را کامل کن؛ دو بخش پایانی هر الگو را با رنگ‌های درست پر کن.',init:()=>({tool:null,answers:[{},{},{}]}),
+Q.push({say:'سه الگو را کامل کن؛ دو تکرار پایانی هر الگو را با رنگ‌های درست پر کن.',init:()=>({tool:null,answers:[{},{},{}]}),
  render(b,s){
   const palette=['R','G','Y','B','O'];
   const boards=PATTERNS15.map((item,si)=>{
    const p=item.p,rows=p.length,cols=p[0].length;
-   let cells='';
-   for(let r=0;r<rows;r++)for(let block=0;block<5;block++)for(let c=0;c<cols;c++){
-    const color=p[r][c],key=r+','+block+','+c,isAnswer=block>=3&&color!==null;
-    const painted=s.answers[si][key];
-    const shown=isAnswer?painted:color;
-    const style=shown!==undefined&&shown!==null?'background:'+PATTERN15_COLORS[shown]+';':'';
-    const cls='p15-cell'+(block===3?' p15-start':'')+(isAnswer?' p15-answer':'')+(block<3?' p15-given':'');
-    cells+=isAnswer
-     ?'<button type="button" class="'+cls+'" data-board="'+si+'" data-key="'+key+'" style="'+style+'" aria-label="خانه‌ی پاسخ"></button>'
-     :'<div class="'+cls+'" style="'+style+'" aria-hidden="true"></div>';
-   }
-   return '<section class="p15-stage"><div class="p15-head"><strong>'+item.level+'</strong><span>'+item.title+'</span></div><div class="p15-scroll"><div class="p15-grid" style="--p15-cols:'+cols*5+'">'+cells+'</div></div></section>';
+   const repeats=Array.from({length:5},(_,rep)=>{
+    let cells='';
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+     const color=p[r][c],key=rep+','+r+','+c,isAnswer=rep>=3&&color!==null;
+     const painted=s.answers[si][key];
+     const shown=isAnswer?painted:color;
+     const style=shown!==undefined&&shown!==null?'background:'+PATTERN15_COLORS[shown]+';':'';
+     const cls='p15-cell'+(isAnswer?' p15-answer':'')+(rep===2?' p15-start':'');
+     cells+=isAnswer
+      ?'<button type="button" class="'+cls+'" data-board="'+si+'" data-key="'+key+'" style="'+style+'" aria-label="خانه‌ی پاسخ"></button>'
+      :'<div class="'+cls+'" style="'+style+'" aria-hidden="true"></div>';
+    }
+    return '<div class="p15-repeat"><span class="p15-repeat-no">'+['۱','۲','۳','۴','۵'][rep]+'</span><div class="p15-grid" style="--p15-cols:'+cols+';--p15-rows:'+rows+'">'+cells+'</div></div>';
+   }).join('');
+   return '<section class="p15-stage"><div class="p15-head"><strong>'+item.level+'</strong><span>'+item.title+'</span></div><div class="p15-repeats">'+repeats+'</div></section>';
   }).join('');
-  b.innerHTML='<style>.p15-wrap{display:grid;gap:18px;max-width:900px;margin:auto}.p15-stage{padding:12px;background:#f4f1e7;border:1px solid #d8d1c1;border-radius:12px}.p15-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px;color:#203849}.p15-head strong{padding:4px 13px;border-radius:20px;background:#e6b85c;color:#203849}.p15-scroll{overflow-x:auto;padding:5px 2px 10px}.p15-grid{display:grid;grid-template-columns:repeat(var(--p15-cols),30px);grid-auto-rows:30px;gap:2px;width:max-content;margin:auto;direction:ltr}.p15-cell{width:30px;height:30px;border:1px solid #aebdb5;border-radius:3px;background:#fff;padding:0}.p15-start{border-left:3px solid #e36b4e}.p15-answer{cursor:pointer;box-shadow:inset 0 0 0 1px #6fa5a0}.p15-answer:focus{outline:3px solid #f2c65d;outline-offset:1px}.p15-palette{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:15px auto 4px}.p15-color{width:42px;height:42px;border:3px solid white;border-radius:50%;box-shadow:0 2px 6px #3345;cursor:pointer}.p15-color.on{outline:3px solid #203849;outline-offset:2px}.p15-erase{padding:7px 13px;border:1px solid #c9c4b5;border-radius:7px;background:#fffdf7;color:#203849}</style><div class="p15-wrap">'+boards+'</div><div class="p15-palette">'+palette.map(k=>'<button type="button" class="p15-color'+(s.tool===k?' on':'')+'" data-color="'+k+'" style="background:'+PATTERN15_COLORS[k]+'" aria-label="انتخاب رنگ"></button>').join('')+'<button type="button" class="p15-erase" data-erase="1">پاک‌کن</button></div>';
+  b.innerHTML='<style>.p15-wrap{display:grid;gap:14px;max-width:900px;margin:auto}.p15-stage{padding:12px;background:#f4f1e7;border:1px solid #d8d1c1;border-radius:12px}.p15-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px;color:#203849}.p15-head strong{padding:4px 13px;border-radius:20px;background:#e6b85c;color:#203849}.p15-repeats{display:grid;gap:8px}.p15-repeat{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0}.p15-repeat-no{flex:0 0 22px;text-align:center;color:#687b75;font-size:.9rem}.p15-grid{display:grid;grid-template-columns:repeat(var(--p15-cols),minmax(0,1fr));grid-template-rows:repeat(var(--p15-rows),minmax(0,1fr));gap:3px;width:min(100%,480px);min-width:0;direction:ltr}.p15-cell{display:block;width:100%;min-width:0;aspect-ratio:1;border:1px solid #aebdb5;border-radius:3px;background:#fff;padding:0}.p15-start{border-left:3px solid #e36b4e}.p15-answer{cursor:pointer;box-shadow:inset 0 0 0 1px #6fa5a0}.p15-answer:focus{outline:3px solid #f2c65d;outline-offset:1px}.p15-palette{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:15px auto 4px}.p15-color{width:42px;height:42px;border:3px solid white;border-radius:50%;box-shadow:0 2px 6px #3345;cursor:pointer}.p15-color.on{outline:3px solid #203849;outline-offset:2px}.p15-erase{padding:7px 13px;border:1px solid #c9c4b5;border-radius:7px;background:#fffdf7;color:#203849}@media(max-width:480px){.p15-stage{padding:9px}.p15-repeat{gap:5px}.p15-grid{gap:2px;width:min(100%,360px)}.p15-cell{border-radius:2px}.p15-color{width:38px;height:38px}}</style><div class="p15-wrap">'+boards+'</div><div class="p15-palette">'+palette.map(k=>'<button type="button" class="p15-color'+(s.tool===k?' on':'')+'" data-color="'+k+'" style="background:'+PATTERN15_COLORS[k]+'" aria-label="انتخاب رنگ"></button>').join('')+'<button type="button" class="p15-erase" data-erase="1">پاک‌کن</button></div>';
   b.onclick=e=>{
    const color=e.target.closest('[data-color]');
    if(color){s.tool=color.dataset.color;this.render(b,s);return}
@@ -848,8 +851,8 @@ Q.push({say:'سه الگو را کامل کن؛ دو بخش پایانی هر ا
  },
  check(s){return PATTERNS15.every((item,si)=>{
   const p=item.p,rows=p.length,cols=p[0].length;
-  for(let r=0;r<rows;r++)for(let block=3;block<5;block++)for(let c=0;c<cols;c++){
-   const expected=p[r][c],key=r+','+block+','+c;
+  for(let r=0;r<rows;r++)for(let rep=3;rep<5;rep++)for(let c=0;c<cols;c++){
+   const expected=p[r][c],key=rep+','+r+','+c;
    if(expected===null){if(s.answers[si][key]!==undefined)return false}
    else if(s.answers[si][key]!==expected)return false;
   }
