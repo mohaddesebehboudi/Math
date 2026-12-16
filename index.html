@@ -438,7 +438,7 @@ body:before{display:none!important}
 .bub .qn{display:inline-block;background:var(--pink);color:#fff;border-radius:999px;padding:0 12px;margin-left:8px;font-family:'Lalezar',sans-serif;font-size:1.05rem}
 .say{border:0;background:var(--sun);border-radius:50%;width:42px;height:42px;font-size:1.15rem;margin-right:8px;vertical-align:middle;box-shadow:0 3px 0 var(--sund);padding:0}
 .qbox{margin-top:4px;min-height:200px}
-.locked .qbox{pointer-events:none;opacity:.9}
+.locked .qbox{pointer-events:auto;opacity:1}
 .msg{min-height:48px;text-align:center;font-weight:900;font-size:1.2rem;margin:10px 0 0;color:var(--purpled)}
 .msg.good{color:#139a6a}.msg.bad{color:#d2475f}
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:linear-gradient(0deg,#ffffffee 70%,#fff0);padding:18px 12px 14px}
@@ -735,27 +735,22 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const newS=(n,f)=>({name:n,fam:f,cur:0,fin:false,t0:Date.now(),order:[...questionOrder],st:Q.map(q=>q.init()),res:Q.map(()=>({tries:0,done:false,ok:false}))});
 const screens=['sStart','sQuiz','sEnd','sSheet'];const go=id=>{screens.forEach(x=>$('#'+x).classList.toggle('hid',x!==id));window.scrollTo({top:0})};
 const full=()=>((S.name||'')+' '+(S.fam||'')).trim();
-function buildPath(){$('#path').innerHTML=Q.map((_,i)=>{const r=S.res[i];return `<button data-i="${i}" class="${i===cur?'cur':''} ${r.ok?'got':r.done?'lost':''}" aria-label="سؤال ${fa(i+1)}">${fa(i+1)}</button>`}).join('')}
+function buildPath(){$('#path').innerHTML=Q.map((_,i)=>`<button data-i="${i}" class="${i===cur?'cur':''}" aria-label="سؤال ${fa(i+1)}">${fa(i+1)}</button>`).join('')}
 function show(i){cur=i;S.cur=i;const q=Q[i],r=S.res[i];$('#qn').textContent=fa(i+1);$('#qt').textContent=q.say;$('#av').innerHTML=i%2?squirrel():girl();$('#msg').textContent='';$('#msg').className='msg';
 const bx=$('#qbox');bx.onclick=null;bx.innerHTML='';q.render(bx,S.st[i]);
 bx.dataset.exercise='exercise-'+(i+1);bx.style.setProperty('--q3d-tint',['#f5e8ca','#e5efeb','#f6e2d9','#e4e9f4','#f2e8c9','#e2eeea','#f5e5db','#e8e8f0','#e6eee0','#f4e8d2'][i]);
-$('#stage').classList.toggle('locked',r.done);buildPath();upd();save();window.scrollTo({top:0})}
-function upd(){const r=S.res[cur];$('#prev').disabled=cur===0;$('#chk').classList.toggle('hid',r.done);$('#next').textContent=cur===N-1?'پایان 🎉':'بعدی';$('#next').classList.toggle('pink',true)}
-function doCheck(){const r=S.res[cur];if(r.done)return;A.init();r.tries++;const ok=Q[cur].check(S.st[cur]),m=$('#msg');
-r.done=true;
-if(ok){r.ok=true;fx('ok');confetti();m.className='msg good';m.textContent=rnd(['درست است؛ می‌توانی به بخش بعد بروی.','پاسخ درست ثبت شد.','با دقت به نتیجه رسیدی.'])}
-else{r.ok=false;fx('no');m.className='msg bad';m.textContent='این پاسخ درست نبود؛ اشکالی ندارد. می‌توانی به بخش بعد بروی.';$('#stage').classList.add('shake');setTimeout(()=>$('#stage').classList.remove('shake'),500)}
-$('#stage').classList.toggle('locked',r.done);buildPath();upd();save()}
+$('#stage').classList.remove('locked');buildPath();upd();save();window.scrollTo({top:0})}
+function upd(){$('#prev').disabled=cur===0;$('#chk').classList.remove('hid');$('#chk').textContent='ثبت پاسخ';$('#next').textContent=cur===N-1?'پایان آزمون':'بعدی';$('#next').classList.toggle('pink',true)}
+function doCheck(){const r=S.res[cur];A.init();r.tries++;r.ok=!!Q[cur].check(S.st[cur]);r.done=false;$('#msg').textContent='';$('#msg').className='msg';$('#stage').classList.remove('locked');buildPath();upd();save()}
 function stars(){return S.res.filter(r=>r.ok).length}
 const hash=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36).toUpperCase().slice(0,5)};
 const vcode=()=>'PD-'+hash(full()+S.res.map(r=>r.ok?1:0).join('')+(S.t1||0));
 function report(){const d=new Date().toLocaleDateString('fa-IR-u-ca-persian');return `آزمایشگاه عدد و شکل ریاضی — دبستان دوره اول دخترانه رستگاران کامیاران\nنام: ${full()}\nتاریخ: ${d}\nنشان‌های درست: ${fa(stars())} از ${fa(N)}\nسؤال‌ها: ${S.res.map((r,i)=>fa(i+1)+(r.ok?'✓':r.tries?'✗':'–')).join('  ')}\nکد تأیید: ${vcode()}`}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('کپی شد ✅')}catch(e){toast('کپی نشد؛ متن را با دست انتخاب کن')}}
 function finish(){S.fin=true;S.t1=Date.now();save();const att=JSON.parse(localStorage.getItem(KEYR)||'[]');att.push({n:full(),d:new Date().toLocaleDateString('fa-IR-u-ca-persian'),s:stars(),r:S.res.map(r=>r.ok?1:r.tries?0:-1)});try{localStorage.setItem(KEYR,JSON.stringify(att))}catch(e){}
-const n=stars(),msg=n>=9?'عملکردت در این تمرین‌ها بسیار دقیق بود.':n>=6?'بخش زیادی از تمرین‌ها را درست انجام دادی.':n>=3?'چند رابطه را درست پیدا کردی؛ تمرین را ادامه بده.':'این بار با تمرین بیشتر می‌توانی الگوها را بهتر کشف کنی.';
-const row=Array.from({length:N},(_,i)=>`<span style="font-size:1.7rem;${S.res[i].ok?'':'filter:grayscale(1);opacity:.35'}">نشان</span>`).join('');
-$('#endCard').innerHTML=`<h2 class="big">${n>=6?'پایان تمرین':'تمرین به پایان رسید'}</h2><div style="display:flex;justify-content:center;gap:6px;align-items:flex-end"><div style="width:90px">${girl()}</div><div style="width:100px">${squirrel()}</div></div><div>${row}</div><p style="font-weight:900;font-size:1.25rem;margin:8px 0">${fa(n)} پاسخ درست از ${fa(N)}</p><p style="font-weight:700">${msg}</p>
-<div class="cert"><svg viewBox="0 0 600 400" role="img" aria-label="گواهی"><rect x="8" y="8" width="584" height="384" rx="28" fill="#fffdf2" stroke="#ffb703" stroke-width="8"/><rect x="24" y="24" width="552" height="352" rx="20" fill="none" stroke="#ff5fa2" stroke-width="3" stroke-dasharray="10 8"/><text x="300" y="82" text-anchor="middle" font-family="Lalezar,Vazirmatn" font-size="38" fill="#7c5cff">گواهی پشتکار</text><text x="300" y="128" text-anchor="middle" font-family="Vazirmatn" font-size="18" font-weight="700" fill="#3b2f63">آزمایشگاه عدد و شکل ریاضی پایه اول</text><text x="300" y="196" text-anchor="middle" font-family="Lalezar,Vazirmatn" font-size="44" fill="#ff5fa2">${full().replace(/[<>&]/g,'')}</text><text x="300" y="242" text-anchor="middle" font-family="Vazirmatn" font-size="20" font-weight="700" fill="#3b2f63">${fa(n)} پاسخ درست از ${fa(N)} ستاره گرفت</text><text x="300" y="300" text-anchor="middle" font-family="Vazirmatn" font-size="16" fill="#3b2f63">دبستان دوره اول دخترانه رستگاران کامیاران</text><text x="300" y="334" text-anchor="middle" font-family="Vazirmatn" font-size="14" fill="#7c5cff">${new Date().toLocaleDateString('fa-IR-u-ca-persian')}</text><polygon points="70,250 80,276 108,278 86,296 94,322 70,306 46,322 54,296 32,278 60,276" fill="#ffcc33" stroke="#3b2f63" stroke-width="3"/><polygon points="530,250 540,276 568,278 546,296 554,322 530,306 506,322 514,296 492,278 520,276" fill="#ffcc33" stroke="#3b2f63" stroke-width="3"/></svg></div>
+const n=stars();
+$('#endCard').innerHTML=`<h2 class="big">آزمون به پایان رسید</h2><div style="display:flex;justify-content:center;gap:6px;align-items:flex-end"><div style="width:90px">${girl()}</div><div style="width:100px">${squirrel()}</div></div><p style="font-weight:700">پاسخ‌های شما ثبت شد.</p>
+<div class="cert"><svg viewBox="0 0 600 400" role="img" aria-label="گواهی"><rect x="8" y="8" width="584" height="384" rx="28" fill="#fffdf2" stroke="#ffb703" stroke-width="8"/><rect x="24" y="24" width="552" height="352" rx="20" fill="none" stroke="#ff5fa2" stroke-width="3" stroke-dasharray="10 8"/><text x="300" y="82" text-anchor="middle" font-family="Lalezar,Vazirmatn" font-size="38" fill="#7c5cff">گواهی پشتکار</text><text x="300" y="128" text-anchor="middle" font-family="Vazirmatn" font-size="18" font-weight="700" fill="#3b2f63">آزمایشگاه عدد و شکل ریاضی پایه اول</text><text x="300" y="196" text-anchor="middle" font-family="Lalezar,Vazirmatn" font-size="44" fill="#ff5fa2">${full().replace(/[<>&]/g,'')}</text><text x="300" y="242" text-anchor="middle" font-size="22" fill="#3b2f63">آزمون را به پایان رساندی</text><text x="300" y="300" text-anchor="middle" font-family="Vazirmatn" font-size="16" fill="#3b2f63">دبستان دوره اول دخترانه رستگاران کامیاران</text><text x="300" y="334" text-anchor="middle" font-family="Vazirmatn" font-size="14" fill="#7c5cff">${new Date().toLocaleDateString('fa-IR-u-ca-persian')}</text><polygon points="70,250 80,276 108,278 86,296 94,322 70,306 46,322 54,296 32,278 60,276" fill="#ffcc33" stroke="#3b2f63" stroke-width="3"/><polygon points="530,250 540,276 568,278 546,296 554,322 530,306 506,322 514,296 492,278 520,276" fill="#ffcc33" stroke="#3b2f63" stroke-width="3"/></svg></div>
 <div class="rep" id="rep">${report()}</div><div class="btns"><button class="btn sun" id="shBtn">📸 نمایش گزارش</button><button class="btn teal" id="cpBtn">📋 ارسال گزارش به آموزگار</button><button class="btn pink" id="againBtn">🔁 شروع دوباره</button></div><p style="font-size:.9rem;margin-top:16px">🎨 معلم: بهار احمدی</p>`;
 go('sEnd');A.fx('win');confetti(60);$('#cpBtn').onclick=()=>copy($('#rep').textContent);$('#shBtn').onclick=showSheet;$('#againBtn').onclick=()=>{S=null;try{localStorage.removeItem(KEY)}catch(e){}go('sStart');$('#resBtn').classList.add('hid')}}
 
@@ -776,12 +771,12 @@ const originalQT=QT.slice(),originalSUM=SUM.slice();
 QT.splice(0,QT.length,...questionOrder.map(i=>originalQT[i]));
 SUM.splice(0,SUM.length,...questionOrder.map(i=>originalSUM[i]));
 function showSheet(){const n=stars(),t1=S.t1||Date.now(),dt=new Date(t1),mins=Math.max(1,Math.round((t1-S.t0)/60000));
-const rows=Q.map((q,i)=>{const r=S.res[i],cl=r.ok?'ok':r.tries?'bad':'no',tx=r.ok?(r.tries===1?'درست نشان':'درست'):r.tries?'نادرست':'بی‌پاسخ';let sm='';try{sm=SUM[i](S.st[i])}catch(e){}
-return `<div class="pr1"><div class="no">${fa(i+1)}</div><div><div class="t">${QT[i]}</div><div class="a">${r.tries?sm:'—'}</div></div><div class="st ${cl}">${tx}</div></div>`}).join('');
+const rows=Q.map((q,i)=>{let sm='';try{sm=SUM[i](S.st[i])}catch(e){}
+return `<div class="pr1"><div class="no">${fa(i+1)}</div><div><div class="t">${QT[i]}</div><div class="a">${S.res[i].tries?sm:'—'}</div></div></div>`}).join('');
 const esc=x=>String(x).replace(/[<>&]/g,'');
 $('#paper').innerHTML=`<div class="ph"><small>سازمان بین‌المللی مدارس رستگاران</small><h2>پاسخنامه‌ی آزمایشگاه عدد و شکل ریاضی</h2><small>پایه اول • دبستان دوره اول دخترانه رستگاران کامیاران • ۱۴۰۵-۱۴۰۶</small></div>
 <div class="inf"><div><span>نام و نام خانوادگی</span><b>${esc(full())}</b></div><div><span>تاریخ</span><b>${dt.toLocaleDateString('fa-IR-u-ca-persian')}</b></div><div><span>ساعت پایان</span><b>${dt.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}</b></div><div><span>مدت آزمون</span><b>${fa(mins)} دقیقه</b></div></div>
-<div class="scr"><span style="font-size:2rem">نشان</span><span class="n">${fa(n)}</span><span>پاسخ درست از ${fa(N)}</span></div>${rows}
+<div class="scr"><span>پاسخ‌های ثبت‌شده</span></div>${rows}
 <div class="pf"><span>🎨 معلم: بهار احمدی</span><span>کد تأیید <span class="code">${vcode()}</span></span></div>`;
 go('sSheet');fx('pop')}
 $('#shBack').onclick=()=>go('sEnd');$('#shCp').onclick=()=>copy(report());
@@ -855,7 +850,7 @@ if(quiz&&!quiz.querySelector('.mission-layout')){
  const music=document.getElementById('mBtn');if(music)music.textContent='موسیقی';
  const sound=document.getElementById('sBtn');if(sound)sound.textContent='افکت';
  const speak=document.getElementById('sayBtn');if(speak){speak.textContent='پخش متن';speak.setAttribute('aria-label','پخش متن سؤال')}
- const check=document.getElementById('chk');if(check)check.textContent='بررسی پاسخ';
+ const check=document.getElementById('chk');if(check)check.textContent='ثبت پاسخ';
  const prev=document.getElementById('prev');if(prev)prev.textContent='قبلی';
  const next=document.getElementById('next');if(next)next.textContent='بعدی';
 }
