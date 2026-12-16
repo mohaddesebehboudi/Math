@@ -413,7 +413,7 @@ body:before{display:none!important}
   <p style="margin:6px 0 16px;font-size:.95rem">صدای همراه را از کنترل‌های بالای صفحه تنظیم کن.</p>
   <button id="goBtn" class="btn pink" style="font-size:1.5rem;padding:16px 44px">ورود به آزمایشگاه</button>
   <div style="margin-top:14px"><button id="resBtn" class="btn teal hid">ادامه‌ی تمرین</button></div>
-  <div class="foot"><span>🎨 معلم: محدثه بهبودی ✨</span><button class="link" id="tBtn">بخش آموزگار</button></div>
+  <div class="foot"><span>🎨 معلم: بهار احمدی ✨</span><button class="link" id="tBtn">بخش آموزگار</button></div>
 </section>
 </main>
 
@@ -773,7 +773,7 @@ function finish(){S.fin=true;S.t1=Date.now();save();const att=JSON.parse(localSt
 const n=stars();
 $('#endCard').innerHTML=`<h2 class="big">آزمون به پایان رسید</h2><div style="display:flex;justify-content:center;gap:6px;align-items:flex-end"><div style="width:90px">${girl()}</div><div style="width:100px">${squirrel()}</div></div><p style="font-weight:700">پاسخ‌های شما ثبت شد.</p>
 <div class="cert"><svg viewBox="0 0 600 400" role="img" aria-label="گواهی"><rect x="8" y="8" width="584" height="384" rx="28" fill="#fffdf2" stroke="#ffb703" stroke-width="8"/><rect x="24" y="24" width="552" height="352" rx="20" fill="none" stroke="#ff5fa2" stroke-width="3" stroke-dasharray="10 8"/><text x="300" y="82" text-anchor="middle" font-family="Lalezar,Vazirmatn" font-size="38" fill="#7c5cff">گواهی پشتکار</text><text x="300" y="128" text-anchor="middle" font-family="Vazirmatn" font-size="18" font-weight="700" fill="#3b2f63">آزمایشگاه عدد و شکل ریاضی پایه اول</text><text x="300" y="196" text-anchor="middle" font-family="Lalezar,Vazirmatn" font-size="44" fill="#ff5fa2">${full().replace(/[<>&]/g,'')}</text><text x="300" y="242" text-anchor="middle" font-size="22" fill="#3b2f63">آزمون را به پایان رساندی</text><text x="300" y="300" text-anchor="middle" font-family="Vazirmatn" font-size="16" fill="#3b2f63">دبستان دوره اول دخترانه رستگاران کامیاران</text><text x="300" y="334" text-anchor="middle" font-family="Vazirmatn" font-size="14" fill="#7c5cff">${new Date().toLocaleDateString('fa-IR-u-ca-persian')}</text><polygon points="70,250 80,276 108,278 86,296 94,322 70,306 46,322 54,296 32,278 60,276" fill="#ffcc33" stroke="#3b2f63" stroke-width="3"/><polygon points="530,250 540,276 568,278 546,296 554,322 530,306 506,322 514,296 492,278 520,276" fill="#ffcc33" stroke="#3b2f63" stroke-width="3"/></svg></div>
-<div class="rep" id="rep">${report()}</div><div class="btns"><button class="btn sun" id="shBtn">📸 نمایش گزارش</button><button class="btn teal" id="cpBtn">📋 ارسال گزارش به آموزگار</button><button class="btn pink" id="againBtn">🔁 شروع دوباره</button></div><p style="font-size:.9rem;margin-top:16px">🎨 معلم: محدثه بهبودی ✨</p>`;
+<div class="rep" id="rep">${report()}</div><div class="btns"><button class="btn sun" id="shBtn">📸 نمایش گزارش</button><button class="btn teal" id="cpBtn">📋 ارسال گزارش به آموزگار</button><button class="btn pink" id="againBtn">🔁 شروع دوباره</button></div><p style="font-size:.9rem;margin-top:16px">🎨 معلم: بهار احمدی ✨</p>`;
 go('sEnd');A.fx('win');confetti(60);$('#cpBtn').onclick=()=>copy($('#rep').textContent);$('#shBtn').onclick=showSheet;$('#againBtn').onclick=()=>{S=null;try{localStorage.removeItem(KEY)}catch(e){}go('sStart');$('#resBtn').classList.add('hid')}}
 
 
@@ -799,7 +799,7 @@ const esc=x=>String(x).replace(/[<>&]/g,'');
 $('#paper').innerHTML=`<div class="ph"><small>سازمان بین‌المللی مدارس رستگاران</small><h2>پاسخنامه‌ی آزمایشگاه عدد و شکل ریاضی</h2><small>پایه اول • دبستان دوره اول دخترانه رستگاران کامیاران • ۱۴۰۵-۱۴۰۶</small></div>
 <div class="inf"><div><span>نام و نام خانوادگی</span><b>${esc(full())}</b></div><div><span>تاریخ</span><b>${dt.toLocaleDateString('fa-IR-u-ca-persian')}</b></div><div><span>ساعت پایان</span><b>${dt.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}</b></div><div><span>مدت آزمون</span><b>${fa(mins)} دقیقه</b></div></div>
 <div class="scr"><span>پاسخ‌های ثبت‌شده</span></div>${rows}
-<div class="pf"><span>🎨 معلم: محدثه بهبودی ✨</span><span>کد تأیید <span class="code">${vcode()}</span></span></div>`;
+<div class="pf"><span>🎨 معلم: بهار احمدی ✨</span><span>کد تأیید <span class="code">${vcode()}</span></span></div>`;
 go('sSheet');fx('pop')}
 $('#shBack').onclick=()=>go('sEnd');$('#shCp').onclick=()=>copy(report());
 
