@@ -615,12 +615,12 @@ b.onclick=e=>{const x=e.target.closest('button');if(!x)return;const r=+x.dataset
 check(s){return BL.every(([r,c])=>s.v[r][c]===SOL[r][c])}});
 /* ۳ */
 const COL={y:'#ffd23f',r:'#ff5a6e',b:'#4aa8ff'},K3=[['circle','circle','circle','tri','tri','circle','circle'],['square','tri','tri','circle','square','tri','tri']],WANT3={circle:'y',tri:'r',square:'b'};
-Q.push({say:'شکل‌ها را طبق دسته‌بندی رنگ کن و دنباله‌های عددی را ادامه بده.',init:()=>({c:Array(14).fill(''),tool:'',a:[0,0,0],b:[0,0,0]}),
+Q.push({say:'الف) شکل‌ها را طبق دسته‌بندی رنگ کن. ب) دنباله‌های عددی را ادامه بده.',init:()=>({c:Array(14).fill(''),tool:'',a:[0,0,0],b:[0,0,0]}),
 render(b,s){const sl=(k,j,v)=>`<button class="slot${v?' fill':''}" data-k="${k}" data-j="${j}">${v?fa(v):''}</button>`;
-b.innerHTML=`<style>.srow{display:flex;gap:4px;justify-content:center;margin:6px 0;direction:ltr;flex-wrap:nowrap}.srow button.sh{border:0;background:none;padding:0;flex:1;max-width:58px;line-height:0}.srow svg{width:100%;height:auto}.seq{display:flex;align-items:center;justify-content:center;gap:5px;margin:10px 0;direction:ltr;flex-wrap:wrap;font-size:1.25rem;font-weight:900}</style>
-<div class="pal">${[['y','بدون گوشه'],['r','سه‌گوشه'],['b','چهارگوشه']].map(([k,t])=>`<button class="pb${s.tool===k?' on':''}" data-t="${k}"><span class="sw" style="background:${COL[k]}"></span>${t}</button>`).join('')}</div>
+b.innerHTML=`<style>.part-title{margin:18px 0 8px;padding:8px 12px;text-align:right;font-size:1.15rem;color:#315c59;background:#e8eee1;border-right:5px solid #e36b4e;border-radius:4px}.srow{display:flex;gap:4px;justify-content:center;margin:6px 0;direction:ltr;flex-wrap:nowrap}.srow button.sh{border:0;background:none;padding:0;flex:1;max-width:58px;line-height:0}.srow svg{width:100%;height:auto}.seq{display:flex;align-items:center;justify-content:center;gap:5px;margin:10px 0;direction:ltr;flex-wrap:wrap;font-size:1.25rem;font-weight:900}</style>
+<h3 class="part-title">الف) شکل‌ها را طبق دسته‌بندی رنگ کن.</h3><div class="pal">${[['y','بدون گوشه'],['r','سه‌گوشه'],['b','چهارگوشه']].map(([k,t])=>`<button class="pb${s.tool===k?' on':''}" data-t="${k}"><span class="sw" style="background:${COL[k]}"></span>${t}</button>`).join('')}</div>
 ${K3.map((row,ri)=>`<div class="srow">${row.map((k,ci)=>{const i=ri*7+ci;return `<button class="sh" data-i="${i}" aria-label="شکل">${shp(k,COL[s.c[i]]||'#fff',60)}</button>`}).join('')}</div>`).join('')}
-<div class="seq"><span>۱ - ۳ - ۵ - ۱ - ۳ -</span>${s.a.map((v,j)=>sl('a',j,v)).join('')}</div>
+<h3 class="part-title">ب) دنباله‌های عددی را ادامه بده.</h3><div class="seq"><span>۱ - ۳ - ۵ - ۱ - ۳ -</span>${s.a.map((v,j)=>sl('a',j,v)).join('')}</div>
 <div class="seq"><span>۲ - ۴ - ۶ - ۲ - ۴ -</span>${s.b.map((v,j)=>sl('b',j,v)).join('')}</div>`;
 b.onclick=e=>{const t=e.target.closest('[data-t]');if(t){s.tool=t.dataset.t;fx('tap');this.render(b,s);return}const sh=e.target.closest('.sh');if(sh){if(!s.tool){toast('اول یک رنگ انتخاب کن 🎨');return}s.c[+sh.dataset.i]=s.c[+sh.dataset.i]===s.tool?'':s.tool;fx('pop');save();this.render(b,s);return}const sl=e.target.closest('.slot');if(sl){pad([0,1,2,3,4,5,6,7,8,9],v=>{s[sl.dataset.k][+sl.dataset.j]=v;save();this.render(b,s)})}}},
 check(s){return K3.flat().every((k,i)=>s.c[i]===WANT3[k])&&same(s.a,[5,1,3])&&same(s.b,[6,2,4])}});
