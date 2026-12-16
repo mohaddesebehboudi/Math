@@ -700,15 +700,15 @@ b.innerHTML=`<style>.t8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr
 b.onclick=e=>{const t=e.target.closest('[data-t]');if(t){s.tool=t.dataset.t;fx('tap');this.render(b,s);return}const c=e.target.closest('.bl');if(!c)return;const a=s.c[c.dataset.k];if(s.tool==='erase')a.pop();else if(a.length<2)a.push(s.tool);fx('pop');save();this.render(b,s)}},
 check(s){return BC.every(k=>{const[r,c]=k.split(',').map(Number);return same([...s.c[k]].sort(),[RS[r],CS[c]].sort())})}});
 /* ۹ */
-const F9=[['0003','0031','0311','3111'],['0001','0001','0011','0111'],['0000','0013','0111','1111'],['0000','0045','0111','0111']],MIR={0:0,1:1,2:3,3:2,4:5,5:4};
+const F9=[['0001','0011','0111','1111'],['0001','0001','0011','0111'],['0000','0011','0111','1111'],['0000','0111','0111','1111']],MIR={0:0,1:1};
 const poly=(t,z)=>({1:`0,0 ${z},0 ${z},${z} 0,${z}`,2:`0,0 0,${z} ${z},${z}`,3:`${z},0 ${z},${z} 0,${z}`,4:`0,0 ${z},0 0,${z}`,5:`0,0 ${z},0 ${z},${z}`}[t]);
 Q.push({say:'نیمه‌ی ناتمام را با رعایت تقارن کامل کن.',init:()=>({tool:1,g:F9.map(()=>[0,1,2,3].map(()=>[0,0,0,0]))}),
 render(b,s){const Z=34,fig=fi=>{let o='';for(let i=0;i<=8;i++)o+=`<line x1="${i*Z}" y1="0" x2="${i*Z}" y2="${4*Z}" stroke="#d6dcf0"/>`;for(let j=0;j<=4;j++)o+=`<line x1="0" y1="${j*Z}" x2="${8*Z}" y2="${j*Z}" stroke="#d6dcf0"/>`;
 F9[fi].forEach((row,r)=>[...row].forEach((ch,c)=>{if(+ch)o+=`<polygon transform="translate(${c*Z},${r*Z})" points="${poly(+ch,Z)}" fill="#4a7fd4" stroke="#2f5fb0" stroke-width="1.5"/>`}));
-s.g[fi].forEach((row,r)=>row.forEach((t,j)=>{if(t)o+=`<polygon transform="translate(${(4+j)*Z},${r*Z})" points="${poly(t,Z)}" fill="#ff7ab8" stroke="#d93d84" stroke-width="1.5"/>`;o+=`<rect data-f="${fi}" data-r="${r}" data-j="${j}" x="${(4+j)*Z}" y="${r*Z}" width="${Z}" height="${Z}" fill="transparent" style="cursor:pointer"/>`}));
+s.g[fi].forEach((row,r)=>row.forEach((t,j)=>{if(t)o+=`<rect x="${(4+j)*Z+2}" y="${r*Z+2}" width="${Z-4}" height="${Z-4}" rx="2" fill="#ff7ab8" stroke="#d93d84" stroke-width="1.5"/>`;o+=`<rect data-f="${fi}" data-r="${r}" data-j="${j}" x="${(4+j)*Z}" y="${r*Z}" width="${Z}" height="${Z}" fill="transparent" style="cursor:pointer"/>`}));
 o+=`<line x1="${4*Z}" y1="-6" x2="${4*Z}" y2="${4*Z+6}" stroke="${INK}" stroke-width="3" stroke-dasharray="7 5"/><line x1="0" y1="${4*Z}" x2="${8*Z}" y2="${4*Z}" stroke="${INK}" stroke-width="4"/>`;return `<svg viewBox="-4 -10 ${8*Z+8} ${4*Z+20}" class="f9">${o}</svg>`};
 b.innerHTML=`<style>.g9{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.g9{grid-template-columns:1fr}}.f9{width:100%;height:auto;background:#fff;border:3px solid #e3dcff;border-radius:18px;touch-action:manipulation}</style>
-<div class="pal">${[1,2,3,4,5,0].map(t=>`<button class="pb${s.tool===t?' on':''}" data-t="${t}" aria-label="ابزار">${t?`<svg viewBox="0 0 34 34" width="34" height="34"><polygon points="${poly(t,34)}" fill="#ff7ab8" stroke="#d93d84" stroke-width="2"/></svg>`:'🧽 پاک‌کن'}</button>`).join('')}</div>
+<div class="pal"><button class="pb${s.tool===1?' on':''}" data-t="1" aria-label="مربع کامل">مربع کامل</button><button class="pb${s.tool===0?' on':''}" data-t="0" aria-label="پاک‌کن">پاک‌کن</button></div>
 <div class="g9">${F9.map((_,i)=>fig(i)).join('')}</div>`;
 b.onclick=e=>{const t=e.target.closest('[data-t]');if(t){s.tool=+t.dataset.t;fx('tap');this.render(b,s);return}const r=e.target.closest('[data-f]');if(!r)return;const f=+r.dataset.f,y=+r.dataset.r,j=+r.dataset.j;s.g[f][y][j]=s.g[f][y][j]===s.tool?0:s.tool;fx('pop');save();this.render(b,s)}},
 check(s){return F9.every((fg,fi)=>fg.every((row,r)=>[0,1,2,3].every(j=>s.g[fi][r][j]===MIR[+row[3-j]])))}});
