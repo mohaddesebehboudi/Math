@@ -404,7 +404,7 @@ body:before{display:none!important}
 <section class="card hero">
   
   <p class="school">آزمایشگاه دیداری ریاضی</p>
-  <h1 class="h1">آزمایشگاه عدد و شکل</h1>
+  <h1 class="h1">دبستان دوره اول دخترانه رستگاران کامیاران</h1>
   <p class="h2">ریاضی پایه اول</p>
   <p class="sub">یک تجربه‌ی دیداری برای کشف رابطه‌ها</p>
   <span class="chip">پایه‌ی اول | دفتر تمرین تعاملی</span><span class="chip">صدای همراه قابل تنظیم</span>
@@ -849,8 +849,8 @@ if(hero&&!hero.querySelector('.hero-copy')){
  nodes.forEach(n=>copy.append(n));
  hero.append(copy,visual);
  const label=hero.querySelector('.school');if(label)label.textContent='استودیوی کشف و تجربه';
- const title=hero.querySelector('.h1');if(title)title.textContent='آزمایشگاه';
- const subtitle=hero.querySelector('.h2');if(subtitle)subtitle.textContent='عدد و شکل';
+ const title=hero.querySelector('.h1');if(title)title.textContent='دبستان دوره اول دخترانه رستگاران کامیاران';
+ const subtitle=hero.querySelector('.h2');if(subtitle){subtitle.textContent='';subtitle.style.display='none';}
  const sub=hero.querySelector('.sub');if(sub)sub.textContent='ببین، مقایسه کن، رابطه‌ها را کشف کن.';
  const chips=hero.querySelectorAll('.chip');if(chips.length)chips[0].textContent='۱۰ تمرین تعاملی';
  const form=hero.querySelector('.form');if(form){const lab=form.querySelector('label');if(lab)lab.textContent='نام دانش‌آموز';const input=form.querySelector('input');if(input)input.placeholder='نام را اینجا بنویس';}
