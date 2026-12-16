@@ -54,6 +54,46 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
 .grab-hero-icon{display:block}
 @media(max-width:600px){.hero{padding:22px 14px}.hero .chars{min-height:116px}.hero .chars .grab-character{height:116px}.qbox{padding:8px}.wrap{padding-left:9px;padding-right:9px}}
 </style>
+<style id="complete-visual-redesign">
+:root{--ink:#203451;--pink:#ff668d;--pinkd:#d84670;--purple:#5865d9;--purpled:#3844a9;--teal:#20b9a7;--teald:#128779;--sun:#ffd166;--sund:#d8a53b;--sky:#48a9e8;--card:#fff}
+html{scroll-behavior:smooth}body{background:radial-gradient(circle at 8% 12%,#fff0d6 0 7%,transparent 25%),radial-gradient(circle at 92% 18%,#d4f4ed 0 8%,transparent 28%),linear-gradient(140deg,#d9eaff,#f3e7ff 48%,#ddf7ed) fixed}
+.wrap{max-width:1100px;padding:24px 16px 42px;position:relative;z-index:1}
+.card{border:1px solid #ffffffd9;border-radius:34px;background:linear-gradient(150deg,#fffffffa,#f7f9ffed);box-shadow:0 7px 0 #5369a51c,0 26px 70px #273d7020;backdrop-filter:blur(16px)}
+.hero{position:relative;padding:34px 26px 30px;background:linear-gradient(145deg,#fff,#f0f3ff 48%,#e4f8f3);overflow:hidden}
+.hero:before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:linear-gradient(135deg,#ffe4a8,#ffd6e5);opacity:.38;top:-245px;left:-110px}
+.hero:after{content:"";position:absolute;inset:auto -10% -180px;height:280px;border-radius:50%;background:linear-gradient(90deg,#c8e8ff,#d6d2ff,#c5f2e7);opacity:.52}
+.hero>*{position:relative;z-index:1}.hero .school{font-weight:900;color:#5060bb}
+.hero .h1{font-size:clamp(3rem,10vw,5.2rem);line-height:1.08;margin:8px 0;background:linear-gradient(90deg,#4357c8,#e85f91,#e6a532);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .h2{font-size:clamp(1.7rem,5vw,2.4rem);color:#1b9f91}.hero .sub{font-size:1.08rem;color:#425476}
+.hero .chip{border:1px solid #dfe5ff;background:#fff;border-radius:999px;box-shadow:0 4px 14px #415b8a12;padding:5px 16px;color:#46568d}
+.hero .chars{max-width:590px;min-height:165px;margin:12px auto 4px;position:relative}
+.hero .chars .grab-character{height:160px;filter:drop-shadow(0 12px 9px #293e672b)}
+.logo{width:100px;height:100px;filter:drop-shadow(0 10px 12px #5365a333);animation:floatLogo 4s ease-in-out infinite}
+@keyframes floatLogo{50%{transform:translateY(-8px) rotate(3deg)}}
+.form{max-width:440px;grid-template-columns:1fr;margin:18px auto 10px}.form.single-name>div{width:100%}
+.form label{display:block;font-size:1.08rem;font-weight:900;color:#4656a0;margin:0 4px 7px}
+.form input{width:100%;border:2px solid #dce4ff;border-radius:20px;background:#fff;box-shadow:0 7px 18px #5367a012;padding:14px 18px;font-size:1.3rem}
+.form input:focus{border-color:#6572df;box-shadow:0 0 0 5px #6572df20;outline:0}
+.btn{border:0;border-radius:18px;padding:13px 25px;font-weight:900;box-shadow:0 6px 0 var(--purpled),0 12px 24px #3844a92b;transition:transform .16s,filter .16s}
+.btn:hover{filter:brightness(1.04);transform:translateY(-2px)}.btn:active{transform:translateY(3px)}
+.btn.pink{background:linear-gradient(135deg,#ff7c9b,#ed4e82);box-shadow:0 6px 0 var(--pinkd),0 12px 24px #d8467030}
+.btn.teal{background:linear-gradient(135deg,#45d3bd,#16a896)}.btn.sun{background:linear-gradient(135deg,#ffe28a,#ffbf45)}
+#goBtn{min-width:min(82vw,300px);font-size:1.8rem!important;padding:17px 30px!important;letter-spacing:0}
+.foot{color:#5d6989}#sQuiz .card,#sEnd .card,#sSheet .card{padding:18px}
+.bar{padding:8px 4px}.bar .ttl{font-size:1.45rem;color:#4355b9}
+.ibtn{border:1px solid #e0e6fa;background:#fff;box-shadow:0 5px 0 #dce3f6,0 8px 15px #293e6710}
+.path{gap:7px;margin:4px 0 16px}.path button{height:46px;border:1px solid #e0e6fa;border-radius:15px;background:#ffffffd9;box-shadow:0 3px 0 #dce3f6}
+.path button.cur{background:linear-gradient(135deg,#ffe69a,#ffd166);border-color:#f5ce70;box-shadow:0 5px 0 #d8a53b}.path button.got{background:#d6f7e9;border-color:#8ad9b6}
+.mas{gap:12px;margin:8px 0 12px}.bub{border:1px solid #dce6fa;border-radius:25px;background:linear-gradient(135deg,#fff,#edf4ff);box-shadow:0 8px 20px #334c7610;padding:14px 18px;color:#344765}
+.qbox{position:relative;isolation:isolate;overflow:hidden;border:1px solid #e0e8f7;border-radius:27px;background:linear-gradient(145deg,#fff 0%,var(--q3d-tint,#f6f8ff) 100%);box-shadow:inset 0 1px #fff,0 12px 30px #344c7610;padding:18px;min-height:250px}
+.qbox:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 100% 0,#fff 0,transparent 32%)}
+.qbox .q3d-art{position:absolute;z-index:0;left:8px;bottom:6px;width:clamp(58px,10vw,96px);height:clamp(58px,10vw,96px);object-fit:contain;opacity:.94;filter:drop-shadow(0 8px 8px #344c7626);pointer-events:none;animation:artFloat 4.5s ease-in-out infinite}
+@keyframes artFloat{50%{transform:translateY(-6px) rotate(-4deg)}}
+.qbox>*:not(.q3d-art){position:relative;z-index:1}.qbox svg{max-width:100%;height:auto}
+.nav{padding-top:22px}.nav .btn{min-height:48px}#toast{border-radius:16px;box-shadow:0 12px 35px #20345140}
+#sEnd .card,#sSheet .card{border-radius:30px}#sSheet .card{overflow:hidden}#sSheet .ph{background:linear-gradient(120deg,#eaf0ff,#e8fbf5);border-radius:22px;padding:20px}
+@media(max-width:600px){.wrap{padding:12px 9px 28px}.hero{padding:23px 14px 22px;border-radius:26px}.hero .chars{min-height:122px}.hero .chars .grab-character{height:120px}.logo{width:78px;height:78px}.hero .sub{font-size:.92rem}.hero .chip{font-size:.78rem;padding:4px 10px}.form{margin-top:14px}.form input{font-size:1.15rem}.qbox{padding:12px 9px;min-height:230px}.qbox .q3d-art{width:62px;height:62px;left:3px;bottom:2px;opacity:.82}.path{gap:3px}.path button{height:40px;border-radius:11px;font-size:.95rem}.mas .av{flex-basis:68px;height:78px}.mas .av .grab-character{width:68px;height:78px}}
+</style>
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div>
@@ -116,12 +156,9 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
   <p class="sub">ماجراجویی در دنیای عددها و شکل‌ها</p>
   <span class="chip">سال تحصیلی ۱۴۰۵-۱۴۰۶</span><span class="chip">🎵 همراه با موسیقی</span>
   <div class="chars"><div id="gA" style="width:36%;max-width:170px"></div><div style="font-size:3.2rem;line-height:1">🌈</div><div id="gB" style="width:36%;max-width:170px"></div></div>
-  <div class="form">
-    <div><label for="fn">نام</label><input id="fn" autocomplete="off" maxlength="24" placeholder="اسم قشنگت چیه؟"></div>
-    <div><label for="ln">نام خانوادگی</label><input id="ln" autocomplete="off" maxlength="30" placeholder="نام خانوادگی"></div>
-  </div>
+  <div class="form single-name"><div><label for="fn">نام زیبایت</label><input id="fn" autocomplete="off" maxlength="40" placeholder="نام زیبایت را بنویس"></div></div>
   <p style="margin:6px 0 16px;font-size:.95rem">برای شنیدن موسیقی صدای گوشی یا تبلت را باز کن 🔊</p>
-  <button id="goBtn" class="btn pink" style="font-size:1.5rem;padding:16px 44px">شروع ماجراجویی ✨</button>
+  <button id="goBtn" class="btn pink" style="font-size:1.5rem;padding:16px 44px">بزن بریم⚡</button>
   <div style="margin-top:14px"><button id="resBtn" class="btn teal hid">ادامه‌ی آزمون قبلی ▶</button></div>
   <div class="foot"><span>🎨 معلم: بهار احمدی</span><button class="link" id="tBtn">بخش معلم</button></div>
 </section>
@@ -252,8 +289,8 @@ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const A={ctx:null,music:true,sfx:true,timer:null,bar:0,next:0};
 A.init=()=>{if(A.ctx){A.ctx.resume&&A.ctx.resume();return}try{const C=window.AudioContext||window.webkitAudioContext;A.ctx=new C();A.mg=A.ctx.createGain();A.mg.gain.value=.15;A.mg.connect(A.ctx.destination);A.sg=A.ctx.createGain();A.sg.gain.value=.35;A.sg.connect(A.ctx.destination)}catch(e){}};
 A.tone=(f,t,d,ty,v,dest)=>{const c=A.ctx,o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dest);o.start(t);o.stop(t+d+.05)};
-const MEL=[[659,784,880,784,659,587,523,0],[587,659,784,659,587,523,587,0],[659,784,880,1047,880,784,659,0],[587,659,587,523,587,659,523,0]];
-const BASS=[131,175,196,131],CH=[[262,330,392],[349,440,523],[392,494,587],[262,330,392]];
+const MEL=[[784,988,1175,988,880,784,659,0],[659,784,988,1175,988,784,659,0],[880,1047,1175,1319,1175,1047,880,0],[784,880,988,880,784,659,784,0]];
+const BASS=[196,220,247,165],CH=[[392,494,587],[440,554,659],[494,587,740],[330,415,494]];
 A.sched=()=>{if(!A.ctx||!A.music)return;const c=A.ctx;if(A.next<c.currentTime)A.next=c.currentTime+.05;while(A.next<c.currentTime+1.2){const b=A.bar%4,e=.3;
 MEL[b].forEach((f,i)=>f&&A.tone(f,A.next+i*e,.5,'triangle',.5,A.mg));
 A.tone(BASS[b],A.next,e*4,'sine',.6,A.mg);A.tone(BASS[b],A.next+e*4,e*4,'sine',.5,A.mg);
@@ -432,7 +469,13 @@ const screens=['sStart','sQuiz','sEnd','sSheet'];const go=id=>{screens.forEach(x
 const full=()=>((S.name||'')+' '+(S.fam||'')).trim();
 function buildPath(){$('#path').innerHTML=Q.map((_,i)=>{const r=S.res[i];return `<button data-i="${i}" class="${i===cur?'cur':''} ${r.ok?'got':r.done?'lost':''}" aria-label="سؤال ${fa(i+1)}">${fa(i+1)}</button>`}).join('')}
 function show(i){cur=i;S.cur=i;const q=Q[i],r=S.res[i];$('#qn').textContent=fa(i+1);$('#qt').textContent=q.say;$('#av').innerHTML=i%2?squirrel():girl();$('#msg').textContent='';$('#msg').className='msg';
-const bx=$('#qbox');bx.onclick=null;bx.innerHTML='';q.render(bx,S.st[i]);$('#stage').classList.toggle('locked',r.done);buildPath();upd();save();window.scrollTo({top:0})}
+const bx=$('#qbox');bx.onclick=null;bx.innerHTML='';q.render(bx,S.st[i]);
+const q3d=['star','gift','rainbow','pencil','plus','ruler','pencil','calendar','heart','rocket'][i];
+const q3dPack=['ui-basics-1','ui-basics-1','ui-basics-1','ui-basics-2','ui-basics-1','ui-basics-2','ui-basics-2','ui-basics-1','ui-basics-1','ui-basics-1'][i];
+const q3dSrc='https://grab3d.com/m/3d-icons/'+q3dPack+'/icons/'+q3d+'.webp';
+bx.insertAdjacentHTML('beforeend','<img class="q3d-art" src="'+q3dSrc+'" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">');
+bx.style.setProperty('--q3d-tint',['#fff0c8','#f4eaff','#e4f8f3','#e5efff','#fff0e8','#e7f8f7','#fff2d8','#edf0ff','#ffe8ef','#e7f6ff'][i]);
+$('#stage').classList.toggle('locked',r.done);buildPath();upd();save();window.scrollTo({top:0})}
 function upd(){const r=S.res[cur];$('#prev').disabled=cur===0;$('#chk').classList.toggle('hid',r.done);$('#next').textContent=cur===N-1?'پایان 🎉':'بعدی ◀';$('#next').classList.toggle('pink',true)}
 function doCheck(){const r=S.res[cur];if(r.done)return;A.init();r.tries++;const ok=Q[cur].check(S.st[cur]),m=$('#msg');
 if(ok){r.done=r.ok=true;fx('ok');confetti();m.className='msg good';m.textContent=rnd(['آفرین گلم! ⭐ ستاره گرفتی','عالی بود! ⭐','چه دقتی! ⭐ ستاره‌ی تو'])}
@@ -477,8 +520,8 @@ go('sSheet');fx('pop')}
 $('#shBack').onclick=()=>go('sEnd');$('#shCp').onclick=()=>copy(report());
 
 /* رویدادها */
-$('#goBtn').onclick=()=>{const n=$('#fn').value.trim(),f=$('#ln').value.trim();if(!n){toast('اول اسمت را بنویس 😊');$('#fn').classList.add('shake');setTimeout(()=>$('#fn').classList.remove('shake'),500);$('#fn').focus();return}
-S=newS(n,f);A.init();A.start();fx('ok');go('sQuiz');show(0)};
+$('#goBtn').onclick=()=>{const n=$('#fn').value.trim();if(!n){toast('اول نام زیبایت را بنویس');$('#fn').classList.add('shake');setTimeout(()=>$('#fn').classList.remove('shake'),500);$('#fn').focus();return}
+S=newS(n,'');A.init();A.start();fx('ok');go('sQuiz');show(0)};
 $('#resBtn').onclick=()=>{A.init();A.start();go('sQuiz');show(S.cur||0)};
 $('#prev').onclick=()=>{if(cur>0){fx('tap');show(cur-1)}};
 const untouched=()=>Q.map((q,i)=>i).filter(i=>!S.res[i].done&&same(S.st[i],Q[i].init()));
