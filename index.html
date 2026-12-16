@@ -742,9 +742,9 @@ bx.dataset.exercise='exercise-'+(i+1);bx.style.setProperty('--q3d-tint',['#f5e8c
 $('#stage').classList.toggle('locked',r.done);buildPath();upd();save();window.scrollTo({top:0})}
 function upd(){const r=S.res[cur];$('#prev').disabled=cur===0;$('#chk').classList.toggle('hid',r.done);$('#next').textContent=cur===N-1?'پایان 🎉':'بعدی';$('#next').classList.toggle('pink',true)}
 function doCheck(){const r=S.res[cur];if(r.done)return;A.init();r.tries++;const ok=Q[cur].check(S.st[cur]),m=$('#msg');
-if(ok){r.done=r.ok=true;fx('ok');confetti();m.className='msg good';m.textContent=rnd(['درست است؛ می‌توانی به بخش بعد بروی.','پاسخ درست ثبت شد.','با دقت به نتیجه رسیدی.'])}
-else if(r.tries===1){fx('no');m.className='msg bad';m.textContent=rnd(['این پاسخ هنوز با الگو هماهنگ نیست؛ دوباره بررسی کن.','یک بار دیگر رابطه‌ها را بررسی کن.']);$('#stage').classList.add('shake');setTimeout(()=>$('#stage').classList.remove('shake'),500)}
-else{r.done=true;fx('no');m.className='msg';m.textContent='این بخش بسته شد؛ به تمرین بعدی برو.'}
+r.done=true;
+if(ok){r.ok=true;fx('ok');confetti();m.className='msg good';m.textContent=rnd(['درست است؛ می‌توانی به بخش بعد بروی.','پاسخ درست ثبت شد.','با دقت به نتیجه رسیدی.'])}
+else{r.ok=false;fx('no');m.className='msg bad';m.textContent='این پاسخ درست نبود؛ اشکالی ندارد. می‌توانی به بخش بعد بروی.';$('#stage').classList.add('shake');setTimeout(()=>$('#stage').classList.remove('shake'),500)}
 $('#stage').classList.toggle('locked',r.done);buildPath();upd();save()}
 function stars(){return S.res.filter(r=>r.ok).length}
 const hash=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36).toUpperCase().slice(0,5)};
