@@ -679,5 +679,5 @@ try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&o.
 })();
 </script>
 <script id="independent-copy">
-(()=>{const clean=()=>{document.querySelectorAll('.hero .chip').forEach(x=>{if(x.textContent.includes('موسیقی'))x.textContent='کارگاه تعاملی ریاضی'});document.querySelectorAll('#mBtn,#sBtn').forEach((b,i)=>{b.textContent=i?'صدا':'موسیقی';b.title=i?'جلوه‌های صوتی':'موسیقی'});};clean();new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});})();</script></body>
+(()=>{const clean=()=>{document.querySelectorAll('.hero .chip').forEach(x=>{if(x.textContent!=='کارگاه تعاملی ریاضی')x.textContent='کارگاه تعاملی ریاضی'});document.querySelectorAll('#mBtn,#sBtn').forEach((b,i)=>{if(b.textContent!==(i?'صدا':'موسیقی'))b.textContent=i?'صدا':'موسیقی';b.title=i?'جلوه‌های صوتی':'موسیقی'});};clean();new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});})();</script></body>
 </html>
