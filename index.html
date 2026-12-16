@@ -678,6 +678,6 @@ $('#pinX').onclick=()=>$('#tm').classList.add('hid');$('#pinOk').onclick=async()
 try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&o.st&&o.st.length===N&&!o.fin&&o.name){if(!Array.isArray(o.order)){o.st=questionOrder.map(i=>o.st[i]);o.res=questionOrder.map(i=>o.res[i]);o.order=[...questionOrder]}if(o.st[questionOrder.indexOf(3)]?.v!==2)o.st[questionOrder.indexOf(3)]=Q[questionOrder.indexOf(3)].init();S=o;$('#resBtn').classList.remove('hid');$('#resBtn').textContent='ادامه‌ی آزمون '+o.name+' ▶'}}}catch(e){}
 })();
 </script>
-<script id="independent-copy"><
+<script id="independent-copy">
 (()=>{const clean=()=>{document.querySelectorAll('.hero .chip').forEach(x=>{if(x.textContent.includes('موسیقی'))x.textContent='کارگاه تعاملی ریاضی'});document.querySelectorAll('#mBtn,#sBtn').forEach((b,i)=>{b.textContent=i?'صدا':'موسیقی';b.title=i?'جلوه‌های صوتی':'موسیقی'});};clean();new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});})();</script></body>
 </html>
