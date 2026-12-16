@@ -470,7 +470,7 @@ const full=()=>((S.name||'')+' '+(S.fam||'')).trim();
 function buildPath(){$('#path').innerHTML=Q.map((_,i)=>{const r=S.res[i];return `<button data-i="${i}" class="${i===cur?'cur':''} ${r.ok?'got':r.done?'lost':''}" aria-label="سؤال ${fa(i+1)}">${fa(i+1)}</button>`}).join('')}
 function show(i){cur=i;S.cur=i;const q=Q[i],r=S.res[i];$('#qn').textContent=fa(i+1);$('#qt').textContent=q.say;$('#av').innerHTML=i%2?squirrel():girl();$('#msg').textContent='';$('#msg').className='msg';
 const bx=$('#qbox');bx.onclick=null;bx.innerHTML='';q.render(bx,S.st[i]);
-const q3d=['star','gift','rainbow','pencil','plus','ruler','pencil','calendar','heart','rocket'][i];
+const q3d=['star','gift','cloud','pencil','plus','grid','pencil','calendar','heart','rocket'][i];
 const q3dPack=['ui-basics-1','ui-basics-1','ui-basics-1','ui-basics-2','ui-basics-1','ui-basics-2','ui-basics-2','ui-basics-1','ui-basics-1','ui-basics-1'][i];
 const q3dSrc='https://grab3d.com/m/3d-icons/'+q3dPack+'/icons/'+q3d+'.webp';
 bx.insertAdjacentHTML('beforeend','<img class="q3d-art" src="'+q3dSrc+'" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">');
