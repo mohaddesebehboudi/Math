@@ -548,7 +548,7 @@ $('#tBtn').onclick=()=>{tmOpen(`<h2 class="big" style="font-size:1.6rem">🔒 ب
 $('#pinX').onclick=()=>$('#tm').classList.add('hid');$('#pinOk').onclick=async()=>{const bytes=new TextEncoder().encode($('#pin').value);const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(x=>x.toString(16).padStart(2,'0')).join('');if(digest===TEACHER_PIN)tmList();else{toast('رمز درست نیست');$('#pin').value=''}}};
 
 /* بازیابی آزمون نیمه‌تمام */
-try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&o.st&&o.st.length===N&&!o.fin&&o.name){if(o.st[3].v!==2)o.st[3]=Q[3].init();S=o;$('#resBtn').classList.remove('hid');$('#resBtn').textContent='ادامه‌ی آزمون '+o.name+' ▶'}}}catch(e){}
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&o.st&&o.st.length===N&&!o.fin&&o.name){if(!Array.isArray(o.order)){o.st=questionOrder.map(i=>o.st[i]);o.res=questionOrder.map(i=>o.res[i]);o.order=[...questionOrder]}if(o.st[questionOrder.indexOf(3)]?.v!==2)o.st[questionOrder.indexOf(3)]=Q[questionOrder.indexOf(3)].init();S=o;$('#resBtn').classList.remove('hid');$('#resBtn').textContent='ادامه‌ی آزمون '+o.name+' ▶'}}}catch(e){}
 })();
 </script>
 </body>
