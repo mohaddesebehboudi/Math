@@ -240,7 +240,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
 
 <script>
 (()=>{'use strict';
-const TEACHER_PIN='Darya';           // رمز بخش معلم: اینجا قابل تغییر است
+const TEACHER_PIN='d48e3d7fc0b69dcfe3acffb3aa2ac0444d2be9c257a1f69d0a9845cc0cf210f2'; // SHA-256
 const KEY='payadana_v1',KEYR='payadana_results';
 const $=(s,r=document)=>r.querySelector(s);
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -500,7 +500,7 @@ ${a.length?`<div style="overflow:auto"><table style="width:100%;border-collapse:
 <div class="btns"><button class="btn teal sm" id="tmCp">📋 کپی همه</button><button class="btn pink sm" id="tmClr">🗑 پاک کردن نتایج</button><button class="btn sm" id="tmX">بستن</button></div>`);
 $('#tmCp').onclick=()=>copy(a.map(x=>`${x.n} | ${x.d} | ${fa(x.s)} ستاره`).join('\n'));$('#tmClr').onclick=()=>{$('#tmClr').textContent='مطمئنی؟ دوباره بزن';$('#tmClr').onclick=()=>{try{localStorage.removeItem(KEYR)}catch(e){}tmList()}};$('#tmX').onclick=()=>$('#tm').classList.add('hid')}
 $('#tBtn').onclick=()=>{tmOpen(`<h2 class="big" style="font-size:1.6rem">🔒 بخش معلم</h2><p>رمز را وارد کن:</p><input id="pin" type="password" inputmode="numeric" style="font:inherit;font-size:1.4rem;padding:10px 16px;border:4px solid #e3dcff;border-radius:18px;width:100%;text-align:center" autocomplete="off"><div class="btns"><button class="btn sm" id="pinOk">ورود</button><button class="btn pink sm" id="pinX">بستن</button></div>`);
-$('#pinX').onclick=()=>$('#tm').classList.add('hid');$('#pinOk').onclick=()=>{if($('#pin').value===TEACHER_PIN)tmList();else{toast('رمز درست نیست');$('#pin').value=''}}};
+$('#pinX').onclick=()=>$('#tm').classList.add('hid');$('#pinOk').onclick=async()=>{const bytes=new TextEncoder().encode($('#pin').value);const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(x=>x.toString(16).padStart(2,'0')).join('');if(digest===TEACHER_PIN)tmList();else{toast('رمز درست نیست');$('#pin').value=''}};
 
 /* بازیابی آزمون نیمه‌تمام */
 try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&o.st&&o.st.length===N&&!o.fin&&o.name){if(o.st[3].v!==2)o.st[3]=Q[3].init();S=o;$('#resBtn').classList.remove('hid');$('#resBtn').textContent='ادامه‌ی آزمون '+o.name+' ▶'}}}catch(e){}
