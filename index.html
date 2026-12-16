@@ -463,10 +463,16 @@ const G={m:LG($('#g0',b),{cols:11,rows:6,given:[...GV],guide:[...TG],draws:s.m,o
 b.onclick=e=>{const u=e.target.closest('[data-u]'),c=e.target.closest('[data-c]');if(u)G[u.dataset.u].undo();if(c)G[c.dataset.c].clear()}},
 check(s){const u=new Set(s.m.flat().filter(k=>!GV.has(k)));return u.size===TG.size&&[...TG].every(k=>u.has(k))}});
 
+/* ترتیب تصادفی سؤال‌ها؛ برای آزمون نیمه‌تمام ثابت می‌ماند */
+const ORDER_KEY=KEY+'-question-order';
+let questionOrder;
+try{const savedOrder=JSON.parse(localStorage.getItem(ORDER_KEY)||'null');if(Array.isArray(savedOrder)&&savedOrder.length===Q.length&&new Set(savedOrder).size===Q.length&&savedOrder.every(x=>Number.isInteger(x)&&x>=0&&x<Q.length))questionOrder=savedOrder}catch(e){}
+if(!questionOrder){questionOrder=Q.map((_,i)=>i);for(let i=questionOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[questionOrder[i],questionOrder[j]]=[questionOrder[j],questionOrder[i]]}try{localStorage.setItem(ORDER_KEY,JSON.stringify(questionOrder))}catch(e){}}
+const originalQ=Q.slice();Q.splice(0,Q.length,...questionOrder.map(i=>originalQ[i]));
 /* ================= هسته‌ی آزمون ================= */
 let S=null,cur=0;const N=Q.length;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const newS=(n,f)=>({name:n,fam:f,cur:0,fin:false,t0:Date.now(),st:Q.map(q=>q.init()),res:Q.map(()=>({tries:0,done:false,ok:false}))});
+const newS=(n,f)=>({name:n,fam:f,cur:0,fin:false,t0:Date.now(),order:[...questionOrder],st:Q.map(q=>q.init()),res:Q.map(()=>({tries:0,done:false,ok:false}))});
 const screens=['sStart','sQuiz','sEnd','sSheet'];const go=id=>{screens.forEach(x=>$('#'+x).classList.toggle('hid',x!==id));window.scrollTo({top:0})};
 const full=()=>((S.name||'')+' '+(S.fam||'')).trim();
 function buildPath(){$('#path').innerHTML=Q.map((_,i)=>{const r=S.res[i];return `<button data-i="${i}" class="${i===cur?'cur':''} ${r.ok?'got':r.done?'lost':''}" aria-label="سؤال ${fa(i+1)}">${fa(i+1)}</button>`}).join('')}
@@ -510,6 +516,9 @@ s=>'عدد/شکل/خط: '+s.p.map(p=>`${p.n?fa(p.n):'؟'}/${fa(p.s)}/${fa(p.t)}`
 s=>`${fa(Object.values(s.c).filter(a=>a.length===2).length)} از ۵ خانه‌ی جدول پر شد`,
 s=>'خانه‌های رنگ‌شده در ۴ شکل: '+s.g.map(f=>fa(f.flat().filter(Boolean).length)).join(' / '),
 s=>`${fa(new Set(s.m.flat()).size)} پاره‌خط برای ادامه‌ی الگوها کشید`];
+const originalQT=QT.slice(),originalSUM=SUM.slice();
+QT.splice(0,QT.length,...questionOrder.map(i=>originalQT[i]));
+SUM.splice(0,SUM.length,...questionOrder.map(i=>originalSUM[i]));
 function showSheet(){const n=stars(),t1=S.t1||Date.now(),dt=new Date(t1),mins=Math.max(1,Math.round((t1-S.t0)/60000));
 const rows=Q.map((q,i)=>{const r=S.res[i],cl=r.ok?'ok':r.tries?'bad':'no',tx=r.ok?(r.tries===1?'درست ⭐':'درست'):r.tries?'نادرست':'بی‌پاسخ';let sm='';try{sm=SUM[i](S.st[i])}catch(e){}
 return `<div class="pr1"><div class="no">${fa(i+1)}</div><div><div class="t">${QT[i]}</div><div class="a">${r.tries?sm:'—'}</div></div><div class="st ${cl}">${tx}</div></div>`}).join('');
@@ -523,7 +532,7 @@ $('#shBack').onclick=()=>go('sEnd');$('#shCp').onclick=()=>copy(report());
 
 /* رویدادها */
 $('#goBtn').onclick=()=>{const n=$('#fn').value.trim();if(!n){toast('اول نام زیبایت را بنویس');$('#fn').classList.add('shake');setTimeout(()=>$('#fn').classList.remove('shake'),500);$('#fn').focus();return}
-S=newS(n,'');A.init();A.start();fx('ok');go('sQuiz');show(0)};
+questionOrder=Q.map((_,i)=>i);for(let i=questionOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[questionOrder[i],questionOrder[j]]=[questionOrder[j],questionOrder[i]]}Q.splice(0,Q.length,...questionOrder.map(i=>originalQ[i]));QT.splice(0,QT.length,...questionOrder.map(i=>originalQT[i]));SUM.splice(0,SUM.length,...questionOrder.map(i=>originalSUM[i]));try{localStorage.setItem(ORDER_KEY,JSON.stringify(questionOrder))}catch(e){}S=newS(n,'');A.init();A.start();fx('ok');go('sQuiz');show(0)};
 $('#resBtn').onclick=()=>{A.init();A.start();go('sQuiz');show(S.cur||0)};
 $('#prev').onclick=()=>{if(cur>0){fx('tap');show(cur-1)}};
 const untouched=()=>Q.map((q,i)=>i).filter(i=>!S.res[i].done&&same(S.st[i],Q[i].init()));
