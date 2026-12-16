@@ -753,7 +753,7 @@ function makeNumberSequenceQuestion(kind,rows,say){
  render(b,s){
   const styles='<style>.seq-list{max-width:680px;margin:12px auto;display:grid;gap:12px}.seq-row{display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,28px);padding:12px 10px;background:#fffdf6;border:2px solid #e5dfcf;border-radius:18px;box-shadow:0 4px 0 #d8d1c1;direction:ltr}.seq-num{min-width:42px;text-align:center;font-size:clamp(1.7rem,5vw,2.4rem);font-weight:900;color:#203849}.seq-slot{width:clamp(62px,13vw,88px);height:clamp(48px,10vw,62px);border:3px dashed #6fa5a0;border-radius:14px;background:#eef4e9;color:#174c55;font:inherit;font-size:1.9rem;font-weight:900}.seq-slot.filled{border-style:solid;background:#e2eee2}.seq-dash{width:clamp(42px,8vw,66px);height:7px;border-radius:9px;background:#e36b4e}.seq-label{font-size:1rem;color:#6d7b78;text-align:center;margin:0}</style>';
   b.innerHTML=styles+'<div class="seq-list">'+rows.map((row,i)=>{
-   const parts=kind==='before'?[{n:row[0]},{slot:i},{dash:1}]:kind==='between'?[{n:row[0]},{slot:i},{n:row[2]}]:[{n:row[0]},{dash:1},{slot:i}];
+   const parts=kind==='before'?[{slot:i},{n:row[0]}]:kind==='between'?[{n:row[0]},{slot:i},{n:row[2]}]:[{n:row[0]},{dash:1},{slot:i}];
    return '<div class="seq-row">'+parts.map(p=>p.slot!==undefined?'<button class="seq-slot '+(s.a[i]>=0?'filled':'')+'" data-i="'+i+'">'+(s.a[i]>=0?fa(s.a[i]):'؟')+'</button>':p.dash?'<span class="seq-dash"></span>':'<span class="seq-num">'+fa(p.n)+'</span>').join('')+'</div>';
   }).join('')+'</div>';
   b.onclick=e=>{const slot=e.target.closest('.seq-slot');if(!slot)return;const i=+slot.dataset.i;pad([0,1,2,3,4,5,6,7,8,9],v=>{s.a[i]=v;save();this.render(b,s)},'عدد را انتخاب کن')};
