@@ -756,7 +756,8 @@ function makeNumberSequenceQuestion(kind,rows,say){
  };
  return {say,init:()=>({a:Array(kind==='between'?5:10).fill(-1),rows:makeRows()}),
  render(b,s){
-  const rows=s.rows||makeRows();
+  if(!s.rows){s.rows=makeRows();s.a=Array(s.rows.length).fill(-1)}
+  const rows=s.rows;
   const answers=rows.map(x=>x[1]);
   const styles='<style>.seq-list{max-width:680px;margin:12px auto;display:grid;gap:12px}.seq-row{display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,28px);padding:12px 10px;background:#fffdf6;border:2px solid #e5dfcf;border-radius:18px;box-shadow:0 4px 0 #d8d1c1;direction:ltr}.seq-num{min-width:42px;text-align:center;font-size:clamp(1.7rem,5vw,2.4rem);font-weight:900;color:#203849}.seq-slot{width:clamp(62px,13vw,88px);height:clamp(48px,10vw,62px);border:3px dashed #6fa5a0;border-radius:14px;background:#eef4e9;color:#174c55;font:inherit;font-size:1.9rem;font-weight:900}.seq-slot.filled{border-style:solid;background:#e2eee2}.seq-dash{width:clamp(42px,8vw,66px);height:7px;border-radius:9px;background:#e36b4e}.seq-label{font-size:1rem;color:#6d7b78;text-align:center;margin:0}</style>';
   b.innerHTML=styles+'<div class="seq-list">'+rows.map((row,i)=>{
