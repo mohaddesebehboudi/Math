@@ -808,6 +808,55 @@ Q.push({say:'دو مرحله‌ی تقارن را با رنگ‌آمیزی خا�
  },
  check(s){return SYM14.every((stage,si)=>{const expected=new Map(stage.seeds.map(([r,c,k])=>[r*stage.cols+(stage.cols-1-c),k]));return Array.from({length:stage.rows*stage.cols/2},(_,i)=>i).every(i=>{const idx=Math.floor(i/(stage.cols/2))*stage.cols+stage.cols/2+i%(stage.cols/2);return expected.has(idx)?s.paint[si][idx]===expected.get(idx):s.paint[si][idx]===undefined})})}
 });
+
+/* ۱۵ | سه الگوی انتخابی از سطح آسان، متوسط و دشوار فایل الگویابی */
+const PATTERNS15=[
+ {level:'آسان',title:'الگوی سوم',p:[['R','G','Y']]},
+ {level:'متوسط',title:'الگوی هشتم',p:[['R','R','R','R','Y','Y']]},
+ {level:'دشوار',title:'الگوی پانزدهم',p:[['B',null,null,null],[null,'R',null,'Y'],[null,null,'G',null]]}
+];
+const PATTERN15_COLORS={R:'#f05262',G:'#38bd78',Y:'#ffd34e',B:'#439ee8',O:'#ff9a42'};
+Q.push({say:'سه الگو را کامل کن؛ دو بخش پایانی هر الگو را با رنگ‌های درست پر کن.',init:()=>({tool:null,answers:[{},{},{}]}),
+ render(b,s){
+  const palette=['R','G','Y','B','O'];
+  const boards=PATTERNS15.map((item,si)=>{
+   const p=item.p,rows=p.length,cols=p[0].length;
+   let cells='';
+   for(let r=0;r<rows;r++)for(let block=0;block<5;block++)for(let c=0;c<cols;c++){
+    const color=p[r][c],key=r+','+block+','+c,isAnswer=block>=3&&color!==null;
+    const painted=s.answers[si][key];
+    const shown=isAnswer?painted:color;
+    const style=shown!==undefined&&shown!==null?'background:'+PATTERN15_COLORS[shown]+';':'';
+    const cls='p15-cell'+(block===3?' p15-start':'')+(isAnswer?' p15-answer':'')+(block<3?' p15-given':'');
+    cells+=isAnswer
+     ?'<button type="button" class="'+cls+'" data-board="'+si+'" data-key="'+key+'" style="'+style+'" aria-label="خانه‌ی پاسخ"></button>'
+     :'<div class="'+cls+'" style="'+style+'" aria-hidden="true"></div>';
+   }
+   return '<section class="p15-stage"><div class="p15-head"><strong>'+item.level+'</strong><span>'+item.title+'</span></div><div class="p15-scroll"><div class="p15-grid" style="--p15-cols:'+cols*5+'">'+cells+'</div></div></section>';
+  }).join('');
+  b.innerHTML='<style>.p15-wrap{display:grid;gap:18px;max-width:900px;margin:auto}.p15-stage{padding:12px;background:#f4f1e7;border:1px solid #d8d1c1;border-radius:12px}.p15-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px;color:#203849}.p15-head strong{padding:4px 13px;border-radius:20px;background:#e6b85c;color:#203849}.p15-scroll{overflow-x:auto;padding:5px 2px 10px}.p15-grid{display:grid;grid-template-columns:repeat(var(--p15-cols),30px);grid-auto-rows:30px;gap:2px;width:max-content;margin:auto;direction:ltr}.p15-cell{width:30px;height:30px;border:1px solid #aebdb5;border-radius:3px;background:#fff;padding:0}.p15-start{border-left:3px solid #e36b4e}.p15-answer{cursor:pointer;box-shadow:inset 0 0 0 1px #6fa5a0}.p15-answer:focus{outline:3px solid #f2c65d;outline-offset:1px}.p15-palette{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:15px auto 4px}.p15-color{width:42px;height:42px;border:3px solid white;border-radius:50%;box-shadow:0 2px 6px #3345;cursor:pointer}.p15-color.on{outline:3px solid #203849;outline-offset:2px}.p15-erase{padding:7px 13px;border:1px solid #c9c4b5;border-radius:7px;background:#fffdf7;color:#203849}</style><div class="p15-wrap">'+boards+'</div><div class="p15-palette">'+palette.map(k=>'<button type="button" class="p15-color'+(s.tool===k?' on':'')+'" data-color="'+k+'" style="background:'+PATTERN15_COLORS[k]+'" aria-label="انتخاب رنگ"></button>').join('')+'<button type="button" class="p15-erase" data-erase="1">پاک‌کن</button></div>';
+  b.onclick=e=>{
+   const color=e.target.closest('[data-color]');
+   if(color){s.tool=color.dataset.color;this.render(b,s);return}
+   if(e.target.closest('[data-erase]')){s.tool='erase';this.render(b,s);return}
+   const cell=e.target.closest('[data-board]');
+   if(!cell||s.tool===null)return;
+   const bi=+cell.dataset.board,key=cell.dataset.key;
+   if(s.tool==='erase')delete s.answers[bi][key];else s.answers[bi][key]=s.tool;
+   save();this.render(b,s);
+  };
+ },
+ check(s){return PATTERNS15.every((item,si)=>{
+  const p=item.p,rows=p.length,cols=p[0].length;
+  for(let r=0;r<rows;r++)for(let block=3;block<5;block++)for(let c=0;c<cols;c++){
+   const expected=p[r][c],key=r+','+block+','+c;
+   if(expected===null){if(s.answers[si][key]!==undefined)return false}
+   else if(s.answers[si][key]!==expected)return false;
+  }
+  return true;
+ })}
+});
+
 /* ترتیب تصادفی سؤال‌ها؛ برای آزمون نیمه‌تمام ثابت می‌ماند */
 const ORDER_KEY=KEY+'-question-order';
 let questionOrder;
@@ -841,7 +890,7 @@ go('sEnd');A.fx('win');confetti(60);$('#cpBtn').onclick=()=>copy($('#rep').textC
 
 
 /* پاسخنامه */
-const QT=['شمارش و دسته‌بندی','جدول عددی','رنگ و دنباله','عدد و نشانه‌های شمارش','افزودن و بازشماری','رأس و ضلع','سه نمایش یک مقدار','الگوی جدول','تقارن محوری','امتداد مسیر','عدد قبل','عدد بین','عدد بعد','تقارن؛ مرحله‌ی سوم و چهارم'];
+const QT=['شمارش و دسته‌بندی','جدول عددی','رنگ و دنباله','عدد و نشانه‌های شمارش','افزودن و بازشماری','رأس و ضلع','سه نمایش یک مقدار','الگوی جدول','تقارن محوری','امتداد مسیر','عدد قبل','عدد بین','عدد بعد','تقارن؛ مرحله‌ی سوم و چهارم','الگویابی؛ آسان، متوسط و دشوار'];
 const SUM=[s=>['لبخند','نیم‌مربع','ماه','ستاره','دایره'].map((n,i)=>n+' '+fa(s.rows[i].reduce((a,b)=>a+b,0))).join('، '),
 s=>'خانه‌های خالی: '+BL.map(([r,c])=>s.v[r][c]?fa(s.v[r][c]):'؟').join(' - '),
 s=>{const m={y:0,r:0,b:0};s.c.forEach(x=>x&&m[x]++);return `زرد ${fa(m.y)}، قرمز ${fa(m.r)}، آبی ${fa(m.b)} | ادامه: ${s.a.map(v=>v?fa(v):'؟').join('،')} / ${s.b.map(v=>v?fa(v):'؟').join('،')}`},
@@ -851,7 +900,7 @@ s=>`گوشه‌ی قرمز ${fa(s.c.flat().filter(Boolean).length)} از ${fa(s.
 s=>'عدد/شکل/خط: '+s.p.map(p=>`${p.n?fa(p.n):'؟'}/${fa(p.s)}/${fa(p.t)}`).join(' | '),
 s=>`${fa(Object.values(s.c).filter(a=>a.length===2).length)} از ۵ خانه‌ی جدول پر شد`,
 s=>'خانه‌های رنگ‌شده در ۴ شکل: '+s.g.map(f=>fa(f.flat().filter(Boolean).length)).join(' / '),
-s=>`${fa(new Set(s.m.flat()).size)} پاره‌خط برای ادامه‌ی الگوها کشید`,s=>'عددهای قبل: '+s.a.map(v=>v>=0?fa(v):'؟').join('، '),s=>'عددهای بین: '+s.a.map(v=>v>=0?fa(v):'؟').join('، '),s=>'عددهای بعد: '+s.a.map(v=>v>=0?fa(v):'؟').join('، '),s=>'خانه‌های رنگ‌شده در دو مرحله: '+s.paint.map(p=>fa(Object.keys(p).length)).join(' / ')];
+s=>`${fa(new Set(s.m.flat()).size)} پاره‌خط برای ادامه‌ی الگوها کشید`,s=>'عددهای قبل: '+s.a.map(v=>v>=0?fa(v):'؟').join('، '),s=>'عددهای بین: '+s.a.map(v=>v>=0?fa(v):'؟').join('، '),s=>'عددهای بعد: '+s.a.map(v=>v>=0?fa(v):'؟').join('، '),s=>'خانه‌های رنگ‌شده در دو مرحله: '+s.paint.map(p=>fa(Object.keys(p).length)).join(' / '),s=>'خانه‌های تکمیل‌شده در سه سطح: '+s.answers.map((a,i)=>PATTERNS15[i].level+' '+fa(Object.keys(a).length)).join('، ')];
 const originalQT=QT.slice(),originalSUM=SUM.slice();
 QT.splice(0,QT.length,...questionOrder.map(i=>originalQT[i]));
 SUM.splice(0,SUM.length,...questionOrder.map(i=>originalSUM[i]));
@@ -915,7 +964,7 @@ if(hero&&!hero.querySelector('.hero-copy')){
  const title=hero.querySelector('.h1');if(title)title.textContent='آزمایشگاه عدد و شکل';
  const subtitle=hero.querySelector('.h2');if(subtitle){subtitle.textContent='ریاضی پایه اول';subtitle.style.display='';}
  const sub=hero.querySelector('.sub');if(sub)sub.textContent='ببین، مقایسه کن، رابطه‌ها را کشف کن.';
- const chips=hero.querySelectorAll('.chip');if(chips.length)chips[0].textContent='۱۳ تمرین تعاملی';
+ const chips=hero.querySelectorAll('.chip');if(chips.length)chips[0].textContent='۱۵ تمرین تعاملی';
  const form=hero.querySelector('.form');if(form){const lab=form.querySelector('label');if(lab)lab.textContent='نام دانش‌آموز';const input=form.querySelector('input');if(input)input.placeholder='نام را اینجا بنویس';}
  const help=copy.querySelector('p[style*="margin:6px"]');if(help)help.textContent='کنترل صدا در دسترس توست.';
  const start=hero.querySelector('#goBtn');if(start)start.textContent='ورود به آزمایشگاه';
